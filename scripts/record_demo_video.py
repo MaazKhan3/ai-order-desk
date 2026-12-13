@@ -106,7 +106,7 @@ def build_scenes(slug: str) -> list[Scene]:
             key="roi",
             title="ROI Calculator & Free 20-PO Test CTA",
             narration=(
-                "At 300 POs a month, that replaces over $1,600 in manual re-keying for $499 a month flat, "
+                "At 300 POs a month, that replaces over $1,800 in manual labor and error rework for $499 a month flat, "
                 "month-to-month. If you want to test it on your real orders, send me 20 recent POs and "
                 "your item list — I'll send back a line-by-line accuracy report in 48 hours at zero cost."
             ),
@@ -505,12 +505,20 @@ def record_browser_session(
             if reason_pill.count() > 0:
                 choreo.hover_locator(reason_pill, move_s=0.65)
 
-        choreo.sleep_until(max(choreo.elapsed() + 0.6, s3.start_s + s3.duration_s * 0.60))
+        # Keep the red SKU_CODE_NEAR_MISS drawer open through "...never slip into your warehouse."
+        # Trigger the Select & Save XRef click right as narration says "Your CSR clicks once to confirm".
+        cue_phrase = "Your CSR clicks once"
+        cue_idx = s3.narration.find(cue_phrase)
+        click_frac = (cue_idx / len(s3.narration)) if cue_idx > 0 else 0.70
+        click_at_s = s3.start_s + s3.duration_s * click_frac
 
-        # Click "Select & Save XRef" on top suggestion -> unlocks export!
         confirm_btn = page.locator('[data-testid^="confirm-sugg-"]').first
         if confirm_btn.count() > 0 and confirm_btn.is_visible():
-            choreo.click_locator(confirm_btn, move_s=0.65)
+            # Arrive at the button right before the spoken cue, then click right on cue
+            choreo.sleep_until(max(choreo.elapsed() + 0.3, click_at_s - 0.75))
+            choreo.hover_locator(confirm_btn, move_s=0.65)
+            choreo.sleep_until(click_at_s)
+            choreo.click_locator(confirm_btn, move_s=0.12)
             page.get_by_test_id("export-unlocked-badge").wait_for(state="visible", timeout=15_000)
             page.wait_for_timeout(250)
             choreo.scroll_element_into_view(page.get_by_test_id("confirm-toast"), top_offset=20, duration_s=0.75)
@@ -605,7 +613,7 @@ def main() -> None:
     parser.add_argument("--voice", default=DEFAULT_VOICE, help=f"edge-tts voice (default: {DEFAULT_VOICE})")
     parser.add_argument("--url", default=None, help="Optional live base URL (e.g. https://ai-order-desk-production.up.railway.app)")
     parser.add_argument("--out", default="marketing/demo_90s.mp4", help="Output MP4 path (default: marketing/demo_90s.mp4)")
-    parser.add_argument("--rate", default="+0%", help="Optional edge-tts speaking rate (e.g. +5%%)")
+    parser.add_argument("--rate", default="+10%", help="Optional edge-tts speaking rate (default: +10%%)")
     parser.add_argument("--buffer", type=float, default=0.4, help="Silence buffer between scenes in seconds (default: 0.4)")
     args = parser.parse_args()
 
