@@ -1,0 +1,18 @@
+Subject: Purchase Order PO-30-0027 - Cornerstone Bistro
+From: Cornerstone Bistro <purchasing@buyer.example.com>
+
+Hi Order Desk,
+
+PO #: PO-30-0027
+Order Date: 2026-12-12
+Requested Ship Date: 2026-12-19
+Ship To: 55 Market St, Denver, CO 80202
+
+Please enter the following order:
+- 3 CS the usual
+- 2 RL FDS-FOIL-18-HD Heavy Duty Aluminum Foil Roll 18in
+
+Best regards,
+Jordan Mills
+Purchasing Lead | Cornerstone Bistro
+CONFIDENTIALITY NOTICE: This message is intended solely for the recipient.

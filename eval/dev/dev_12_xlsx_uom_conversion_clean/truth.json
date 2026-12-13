@@ -1,0 +1,46 @@
+{
+  "po_id": "dev_12_xlsx_uom_conversion_clean",
+  "filename": "po.xlsx",
+  "kind": "xlsx",
+  "reference_date": "2026-12-12",
+  "demo_locale_override": "USE_DEMO",
+  "header": {
+    "po_number": "PO-2026-1012",
+    "order_date": "2026-12-12",
+    "requested_ship_date": "2026-12-21",
+    "customer_name": "Great Lakes Supply",
+    "ship_to": "92 Lakeview Dr, Milwaukee, WI 53202",
+    "subtotal": "139.20",
+    "tax": null,
+    "freight": null,
+    "total": "139.20",
+    "currency": "USD"
+  },
+  "expected_header_flags": [],
+  "lines": [
+    {
+      "line_no": 1,
+      "customer_part_number": "JAN-BLC-1GAL",
+      "description": "Commercial Germicidal Bleach 1 Gallon",
+      "qty": "2",
+      "raw_qty": "12",
+      "uom": "CS",
+      "unit_price": "4.60",
+      "line_total": "55.20",
+      "expected_sku": "JAN-BLC-1GAL",
+      "expected_flags": []
+    },
+    {
+      "line_no": 2,
+      "customer_part_number": "GLV-VIN-CLR-L",
+      "description": "Clear Vinyl Foodservice Gloves Large",
+      "qty": "2",
+      "raw_qty": "2",
+      "uom": "CS",
+      "unit_price": "42.00",
+      "line_total": "84.00",
+      "expected_sku": "GLV-VIN-CLR-L",
+      "expected_flags": []
+    }
+  ]
+}

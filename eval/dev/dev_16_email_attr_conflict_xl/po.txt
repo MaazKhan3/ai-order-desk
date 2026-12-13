@@ -1,0 +1,18 @@
+Subject: Purchase Order PO-2026-1016 - Coastal Med Supply
+From: Coastal Med Supply <purchasing@buyer.example.com>
+
+Hi Order Desk,
+
+PO #: PO-2026-1016
+Order Date: 2026-12-12
+Requested Ship Date: 2026-12-20
+Ship To: 222 Ocean Blvd, Miami, FL 33131
+
+Please enter the following order:
+- 3 CS blue nitrile exam gloves XL 4 mil
+- 4 BX GLV-NIT-BLK-L Black Nitrile Gloves Large 6 mil
+
+Best regards,
+Jordan Mills
+Purchasing Lead | Coastal Med Supply
+CONFIDENTIALITY NOTICE: This message is intended solely for the recipient.

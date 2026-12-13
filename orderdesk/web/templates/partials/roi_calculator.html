@@ -1,0 +1,111 @@
+<section
+  class="od-roi-card"
+  data-testid="roi-calculator"
+  x-data="{
+    currency: '{{ demo.currency }}',
+    ordersPerMonth: 300,
+    minutesPerOrder: 11,
+    hourlyWage: {{ 22 if demo.currency == 'GBP' else 30 }},
+    errorRatePct: 2.0,
+    costPerError: {{ 40 if demo.currency == 'GBP' else 50 }},
+    get sym() { return this.currency === 'GBP' ? '£' : '$'; },
+    get planCost() { return this.currency === 'GBP' ? 399 : 499; },
+    get pilotCost() { return this.currency === 'GBP' ? 790 : 990; },
+    get hoursSaved() { return (this.ordersPerMonth * this.minutesPerOrder) / 60; },
+    get laborSaved() { return this.hoursSaved * this.hourlyWage; },
+    get errorSaved() { return this.ordersPerMonth * (this.errorRatePct / 100) * this.costPerError; },
+    get totalSavings() { return this.laborSaved + this.errorSaved; },
+    get netMonthlyGain() { return this.totalSavings - this.planCost; },
+    get paybackDays() {
+      const daily = this.totalSavings / 30;
+      return daily > 0 ? Math.max(1, Math.round(this.pilotCost / daily)) : 999;
+    },
+    setCurrency(c) {
+      if (this.currency === c) return;
+      this.currency = c;
+      this.hourlyWage = c === 'GBP' ? 22 : 30;
+      this.costPerError = c === 'GBP' ? 40 : 50;
+      odTrackEvent('{{ demo.slug }}', 'roi_changed', { currency: c, orders: this.ordersPerMonth });
+    },
+    onSliderChange() {
+      odTrackEvent('{{ demo.slug }}', 'roi_changed', { orders: this.ordersPerMonth, minutes: this.minutesPerOrder, currency: this.currency });
+    }
+  }"
+  @od:po-processed.window="minutesPerOrder = Math.max(4, Math.min(25, Math.round($event.detail.minutesPerOrder)))"
+>
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:1rem;">
+    <div>
+      <h2 style="margin:0;font-size:1.25rem;">💰 Order Desk ROI Calculator</h2>
+      <p style="margin:0.15rem 0 0;font-size:0.85rem;color:#64748b;">Compare manual CSR re-keying cost against the flat month-to-month Done-For-You AI Order Desk.</p>
+    </div>
+    <div style="display:flex;gap:0.4rem;">
+      <button type="button" data-testid="roi-usd-btn" :class="currency === 'USD' ? '' : 'secondary outline'" @click="setCurrency('USD')" style="width:auto;margin:0;padding:0.35rem 0.75rem;font-size:0.82rem;">USD ($)</button>
+      <button type="button" data-testid="roi-gbp-btn" :class="currency === 'GBP' ? '' : 'secondary outline'" @click="setCurrency('GBP')" style="width:auto;margin:0;padding:0.35rem 0.75rem;font-size:0.82rem;">GBP (£)</button>
+    </div>
+  </div>
+
+  <div class="od-roi-grid">
+    <div>
+      <label>
+        Emailed POs per month: <strong x-text="ordersPerMonth"></strong>
+        <input type="range" min="50" max="2000" step="25" x-model.number="ordersPerMonth" @change="onSliderChange()">
+      </label>
+      <label>
+        Minutes per manual order: <strong x-text="minutesPerOrder + ' min'"></strong>
+        <input type="range" min="4" max="25" step="1" x-model.number="minutesPerOrder" @change="onSliderChange()">
+      </label>
+      <label>
+        Loaded CSR hourly wage: <strong x-text="sym + hourlyWage + '/hr'"></strong>
+        <input type="range" min="15" max="60" step="1" x-model.number="hourlyWage" @change="onSliderChange()">
+      </label>
+      <label>
+        Manual data-entry error rate: <strong x-text="errorRatePct.toFixed(1) + '%'"></strong>
+        <input type="range" min="0.5" max="5.0" step="0.5" x-model.number="errorRatePct" @change="onSliderChange()">
+      </label>
+      <label>
+        Avg. rework / reship cost per error: <strong x-text="sym + costPerError"></strong>
+        <input type="range" min="20" max="200" step="10" x-model.number="costPerError" @change="onSliderChange()">
+      </label>
+    </div>
+
+    <div class="od-roi-results">
+      <div class="od-roi-stat">
+        <span>CSR hours reclaimed / month</span>
+        <strong x-text="hoursSaved.toFixed(1) + ' hrs'"></strong>
+      </div>
+      <div class="od-roi-stat">
+        <span>Direct labor saved / month</span>
+        <strong x-text="sym + Math.round(laborSaved).toLocaleString()"></strong>
+      </div>
+      <div class="od-roi-stat">
+        <span>Error rework avoided / month</span>
+        <strong x-text="sym + Math.round(errorSaved).toLocaleString()"></strong>
+      </div>
+      <div class="od-roi-stat">
+        <span>Done-For-You AI Order Desk plan</span>
+        <strong x-text="sym + planCost + '/mo'"></strong>
+      </div>
+      <div class="od-roi-stat big">
+        <span>Est. Net Monthly Gain</span>
+        <span data-testid="roi-net-gain" x-text="(netMonthlyGain >= 0 ? '+' : '-') + sym + Math.abs(Math.round(netMonthlyGain)).toLocaleString() + '/mo'"></span>
+      </div>
+      <div class="od-roi-stat" style="border-bottom:none;color:#cbd5e1;font-size:0.86rem;">
+        <span>Payback on <span x-text="sym + pilotCost"></span> 30-day pilot (95% accuracy guarantee)</span>
+        <strong data-testid="roi-payback-days" x-text="paybackDays + ' days'"></strong>
+      </div>
+
+      <div class="od-cta-row">
+        <a
+          role="button"
+          data-testid="cta-accuracy-test"
+          href="mailto:orders@aiorderdesk.example?subject=Free%2020-PO%20Accuracy%20Test%20-%20{{ demo.company_name | urlencode }}"
+          onclick="odTrackEvent('{{ demo.slug }}', 'cta_clicked', { source: 'roi_calculator' })"
+          style="background:#22c55e;border-color:#22c55e;color:#052e16;font-weight:700;margin:0;"
+        >
+          Start Free 20-PO Accuracy Test →
+        </a>
+        <small style="color:#94a3b8;">Estimates only based on your sliders &amp; industry benchmarks.</small>
+      </div>
+    </div>
+  </div>
+</section>

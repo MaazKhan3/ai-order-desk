@@ -1,0 +1,36 @@
+{
+  "po_id": "po30_26_email_defect_attr_conflict",
+  "filename": "po.txt",
+  "kind": "email",
+  "reference_date": "2026-12-12",
+  "demo_locale_override": "USE_DEMO",
+  "header": {
+    "po_number": "PO-30-0026",
+    "order_date": "2026-12-12",
+    "requested_ship_date": "2026-12-23",
+    "customer_name": "Coastal Med Supply",
+    "ship_to": "222 Ocean Blvd, Miami, FL 33131",
+    "subtotal": null,
+    "tax": null,
+    "freight": null,
+    "total": null,
+    "currency": "USD"
+  },
+  "expected_header_flags": [],
+  "lines": [
+    {
+      "line_no": 1,
+      "customer_part_number": null,
+      "description": "blue nitrile exam gloves XL 4 mil",
+      "qty": "5",
+      "raw_qty": "5",
+      "uom": "CS",
+      "unit_price": null,
+      "line_total": null,
+      "expected_sku": null,
+      "expected_flags": [
+        "SKU_ATTR_CONFLICT"
+      ]
+    }
+  ]
+}

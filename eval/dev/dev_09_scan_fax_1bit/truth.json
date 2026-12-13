@@ -1,0 +1,46 @@
+{
+  "po_id": "dev_09_scan_fax_1bit",
+  "filename": "po_scan.pdf",
+  "kind": "scanned_pdf",
+  "reference_date": "2026-12-12",
+  "demo_locale_override": "USE_DEMO",
+  "header": {
+    "po_number": "PO-2026-1009",
+    "order_date": "2026-12-11",
+    "requested_ship_date": "2026-12-23",
+    "customer_name": "Metro Builders Supply",
+    "ship_to": "55 Mill St, Chicago, IL 60607",
+    "subtotal": "162.00",
+    "tax": null,
+    "freight": null,
+    "total": "162.00",
+    "currency": "USD"
+  },
+  "expected_header_flags": [],
+  "lines": [
+    {
+      "line_no": 1,
+      "customer_part_number": "MRO-GLS-CLR-SAF",
+      "description": "Clear Anti-Fog Safety Glasses 12/Box",
+      "qty": "2",
+      "raw_qty": "2",
+      "uom": "BX",
+      "unit_price": "33.00",
+      "line_total": "66.00",
+      "expected_sku": "MRO-GLS-CLR-SAF",
+      "expected_flags": []
+    },
+    {
+      "line_no": 2,
+      "customer_part_number": "JAN-DEG-1GAL",
+      "description": "Citrus Industrial Degreaser 1 Gallon",
+      "qty": "2",
+      "raw_qty": "2",
+      "uom": "CS",
+      "unit_price": "48.00",
+      "line_total": "96.00",
+      "expected_sku": "JAN-DEG-1GAL",
+      "expected_flags": []
+    }
+  ]
+}

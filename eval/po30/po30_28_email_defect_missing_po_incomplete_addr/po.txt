@@ -1,0 +1,16 @@
+Subject: Purchase Order Request - QuickStop Market
+From: QuickStop Market <purchasing@buyer.example.com>
+
+Hi Order Desk,
+
+Order Date: 2026-12-12
+Requested Ship Date: 2026-12-21
+Ship To: Warehouse Back Dock
+
+Please enter the following order:
+- 3 CS JAN-TWL-KRF-RL Brown Kraft Hardwound Roll Paper Towels
+
+Best regards,
+Jordan Mills
+Purchasing Lead | QuickStop Market
+CONFIDENTIALITY NOTICE: This message is intended solely for the recipient.

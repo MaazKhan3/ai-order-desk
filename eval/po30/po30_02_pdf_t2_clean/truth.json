@@ -1,0 +1,70 @@
+{
+  "po_id": "po30_02_pdf_t2_clean",
+  "filename": "po.pdf",
+  "kind": "digital_pdf",
+  "reference_date": "2026-12-12",
+  "demo_locale_override": "USE_DEMO",
+  "header": {
+    "po_number": "PO-30-0002",
+    "order_date": "2026-12-11",
+    "requested_ship_date": "2026-12-22",
+    "customer_name": "Harborview Catering Co",
+    "ship_to": "905 Pier Ave, Seattle, WA 98101",
+    "subtotal": "335.50",
+    "tax": "26.84",
+    "freight": null,
+    "total": "362.34",
+    "currency": "USD"
+  },
+  "expected_header_flags": [],
+  "lines": [
+    {
+      "line_no": 1,
+      "customer_part_number": "HVC-4410",
+      "description": "White Paper Hot Coffee Cups 12 oz",
+      "qty": "2",
+      "raw_qty": "2",
+      "uom": "CS",
+      "unit_price": "74.00",
+      "line_total": "148.00",
+      "expected_sku": "FDS-CUP-12OZ-WHT",
+      "expected_flags": []
+    },
+    {
+      "line_no": 2,
+      "customer_part_number": "HVC-4412",
+      "description": "Black Dome Hot Cup Lids 12-16 oz",
+      "qty": "2",
+      "raw_qty": "2",
+      "uom": "CS",
+      "unit_price": "41.50",
+      "line_total": "83.00",
+      "expected_sku": "FDS-LID-1216-BLK",
+      "expected_flags": []
+    },
+    {
+      "line_no": 3,
+      "customer_part_number": "HVC-4420",
+      "description": "Heavy Duty Aluminum Foil Roll 18in",
+      "qty": "2",
+      "raw_qty": "2",
+      "uom": "RL",
+      "unit_price": "38.00",
+      "line_total": "76.00",
+      "expected_sku": "FDS-FOIL-18-HD",
+      "expected_flags": []
+    },
+    {
+      "line_no": 4,
+      "customer_part_number": "MRO-ZIP-8-BLK",
+      "description": "Black Nylon Cable Zip Ties 8in",
+      "qty": "4",
+      "raw_qty": "4",
+      "uom": "BG",
+      "unit_price": "7.125",
+      "line_total": "28.50",
+      "expected_sku": "MRO-ZIP-8-BLK",
+      "expected_flags": []
+    }
+  ]
+}

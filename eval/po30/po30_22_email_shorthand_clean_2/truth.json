@@ -1,0 +1,46 @@
+{
+  "po_id": "po30_22_email_shorthand_clean_2",
+  "filename": "po.txt",
+  "kind": "email",
+  "reference_date": "2026-12-12",
+  "demo_locale_override": "USE_DEMO",
+  "header": {
+    "po_number": "PO-30-0022",
+    "order_date": "2026-12-12",
+    "requested_ship_date": "2026-12-20",
+    "customer_name": "Greenleaf Janitorial",
+    "ship_to": "78 Elm St, Hartford, CT 06103",
+    "subtotal": null,
+    "tax": null,
+    "freight": null,
+    "total": null,
+    "currency": "USD"
+  },
+  "expected_header_flags": [],
+  "lines": [
+    {
+      "line_no": 1,
+      "customer_part_number": null,
+      "description": "black heavy duty trash can liner 55 gallon 2 mil",
+      "qty": "4",
+      "raw_qty": "4",
+      "uom": "CS",
+      "unit_price": null,
+      "line_total": null,
+      "expected_sku": "JAN-LIN-55-BLK",
+      "expected_flags": []
+    },
+    {
+      "line_no": 2,
+      "customer_part_number": null,
+      "description": "blue microfiber cleaning cloths 16in",
+      "qty": "5",
+      "raw_qty": "5",
+      "uom": "PK",
+      "unit_price": null,
+      "line_total": null,
+      "expected_sku": "JAN-CLH-MFB-16",
+      "expected_flags": []
+    }
+  ]
+}

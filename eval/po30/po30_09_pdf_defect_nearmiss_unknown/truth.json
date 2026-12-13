@@ -1,0 +1,50 @@
+{
+  "po_id": "po30_09_pdf_defect_nearmiss_unknown",
+  "filename": "po.pdf",
+  "kind": "digital_pdf",
+  "reference_date": "2026-12-12",
+  "demo_locale_override": "USE_DEMO",
+  "header": {
+    "po_number": "PO-30-0009",
+    "order_date": "2026-12-12",
+    "requested_ship_date": "2026-12-27",
+    "customer_name": "Granite Industrial",
+    "ship_to": "245 Quarry Rd, Austin, TX 78701",
+    "subtotal": "210.00",
+    "tax": null,
+    "freight": null,
+    "total": "210.00",
+    "currency": "USD"
+  },
+  "expected_header_flags": [],
+  "lines": [
+    {
+      "line_no": 1,
+      "customer_part_number": "PKG-WRP-18-88",
+      "description": "Clear Hand Stretch Wrap 18in 80ga",
+      "qty": "4",
+      "raw_qty": "4",
+      "uom": "RL",
+      "unit_price": "14.50",
+      "line_total": "58.00",
+      "expected_sku": null,
+      "expected_flags": [
+        "SKU_CODE_NEAR_MISS"
+      ]
+    },
+    {
+      "line_no": 2,
+      "customer_part_number": "ZXY-UNKN-881",
+      "description": "Custom Ceramic Valve Gasket 75mm",
+      "qty": "2",
+      "raw_qty": "2",
+      "uom": "EA",
+      "unit_price": "76.00",
+      "line_total": "152.00",
+      "expected_sku": null,
+      "expected_flags": [
+        "SKU_UNMATCHED"
+      ]
+    }
+  ]
+}

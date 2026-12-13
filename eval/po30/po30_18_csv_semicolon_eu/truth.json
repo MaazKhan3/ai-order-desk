@@ -1,0 +1,46 @@
+{
+  "po_id": "po30_18_csv_semicolon_eu",
+  "filename": "po.csv",
+  "kind": "csv",
+  "reference_date": "2026-12-12",
+  "demo_locale_override": "USE_DEMO",
+  "header": {
+    "po_number": "PO-30-0018",
+    "order_date": "2026-12-12",
+    "requested_ship_date": "2026-12-28",
+    "customer_name": "Nordic Pack GmbH",
+    "ship_to": "75 Port Way, Newark, NJ 07105",
+    "subtotal": "214.00",
+    "tax": null,
+    "freight": null,
+    "total": "214.00",
+    "currency": "EUR"
+  },
+  "expected_header_flags": [],
+  "lines": [
+    {
+      "line_no": 1,
+      "customer_part_number": "PKG-BUB-12-316",
+      "description": "Clear Small Bubble Wrap 12in",
+      "qty": "4",
+      "raw_qty": "4",
+      "uom": "RL",
+      "unit_price": "26.00",
+      "line_total": "104.00",
+      "expected_sku": "PKG-BUB-12-316",
+      "expected_flags": []
+    },
+    {
+      "line_no": 2,
+      "customer_part_number": "MRO-ZIP-14-WHT",
+      "description": "White Nylon Cable Zip Ties 14in",
+      "qty": "10",
+      "raw_qty": "10",
+      "uom": "BG",
+      "unit_price": "11.00",
+      "line_total": "110.00",
+      "expected_sku": "MRO-ZIP-14-WHT",
+      "expected_flags": []
+    }
+  ]
+}

@@ -1,0 +1,886 @@
+[
+  {
+    "sku": "GLV-NIT-BLU-S",
+    "description": "Blue Nitrile Exam Gloves Small 4 mil Powder-Free 100/Box 10 Boxes/Case",
+    "brand": "MedShield",
+    "mpn": "MS-NB4-S",
+    "gtin": "810045100012",
+    "uom": "CS",
+    "pack_qty": 10,
+    "sellable_uoms": [
+      "CS",
+      "BX"
+    ],
+    "conversions": {
+      "BX": {
+        "to": "CS",
+        "divide_by": 10
+      }
+    },
+    "price": "68.50",
+    "category": "PPE",
+    "sku_norm": "GLVNITBLUS",
+    "mpn_norm": "MSNB4S",
+    "gtin_norm": "810045100012",
+    "attributes": {
+      "size": "S",
+      "color": "blue",
+      "material": "nitrile",
+      "thickness_mil": 4.0,
+      "pack_count": 100
+    }
+  },
+  {
+    "sku": "GLV-NIT-BLU-M",
+    "description": "Blue Nitrile Exam Gloves Medium 4 mil Powder-Free 100/Box 10 Boxes/Case",
+    "brand": "MedShield",
+    "mpn": "MS-NB4-M",
+    "gtin": "810045100029",
+    "uom": "CS",
+    "pack_qty": 10,
+    "sellable_uoms": [
+      "CS",
+      "BX"
+    ],
+    "conversions": {
+      "BX": {
+        "to": "CS",
+        "divide_by": 10
+      }
+    },
+    "price": "68.50",
+    "category": "PPE",
+    "sku_norm": "GLVNITBLUM",
+    "mpn_norm": "MSNB4M",
+    "gtin_norm": "810045100029",
+    "attributes": {
+      "size": "M",
+      "color": "blue",
+      "material": "nitrile",
+      "thickness_mil": 4.0,
+      "pack_count": 100
+    }
+  },
+  {
+    "sku": "GLV-NIT-BLU-L",
+    "description": "Blue Nitrile Exam Gloves Large 4 mil Powder-Free 100/Box 10 Boxes/Case",
+    "brand": "MedShield",
+    "mpn": "MS-NB4-L",
+    "gtin": "810045100036",
+    "uom": "CS",
+    "pack_qty": 10,
+    "sellable_uoms": [
+      "CS",
+      "BX"
+    ],
+    "conversions": {
+      "BX": {
+        "to": "CS",
+        "divide_by": 10
+      }
+    },
+    "price": "68.50",
+    "category": "PPE",
+    "sku_norm": "GLVNITBLUL",
+    "mpn_norm": "MSNB4L",
+    "gtin_norm": "810045100036",
+    "attributes": {
+      "size": "L",
+      "color": "blue",
+      "material": "nitrile",
+      "thickness_mil": 4.0,
+      "pack_count": 100
+    }
+  },
+  {
+    "sku": "GLV-NIT-BLK-L",
+    "description": "Black Nitrile Industrial Gloves Large 6 mil Textured 100/Box",
+    "brand": "ToughGrip",
+    "mpn": "TG-N6-L",
+    "gtin": "810045100043",
+    "uom": "BX",
+    "pack_qty": 100,
+    "sellable_uoms": [
+      "BX",
+      "CS"
+    ],
+    "conversions": {},
+    "price": "12.40",
+    "category": "PPE",
+    "sku_norm": "GLVNITBLKL",
+    "mpn_norm": "TGN6L",
+    "gtin_norm": "810045100043",
+    "attributes": {
+      "size": "L",
+      "color": "black",
+      "material": "nitrile",
+      "thickness_mil": 6.0,
+      "pack_count": 100
+    }
+  },
+  {
+    "sku": "GLV-VIN-CLR-L",
+    "description": "Clear Vinyl Foodservice Gloves Large 3 mil Powder-Free 100/Box",
+    "brand": "SafeServe",
+    "mpn": "SS-VC3-L",
+    "gtin": "810045100050",
+    "uom": "CS",
+    "pack_qty": 10,
+    "sellable_uoms": [
+      "CS"
+    ],
+    "conversions": {
+      "BX": {
+        "to": "CS",
+        "divide_by": 10
+      }
+    },
+    "price": "42.00",
+    "category": "Foodservice",
+    "sku_norm": "GLVVINCLRL",
+    "mpn_norm": "SSVC3L",
+    "gtin_norm": "810045100050",
+    "attributes": {
+      "size": "L",
+      "color": "clear",
+      "material": "vinyl",
+      "thickness_mil": 3.0,
+      "pack_count": 100
+    }
+  },
+  {
+    "sku": "PKG-WRP-18-80",
+    "description": "Clear Hand Stretch Wrap Film 18in x 1500ft 80 Gauge 4/Case",
+    "brand": "PackPro",
+    "mpn": "PP-SW1880",
+    "gtin": "810045200019",
+    "uom": "RL",
+    "pack_qty": 4,
+    "sellable_uoms": [
+      "RL",
+      "CS"
+    ],
+    "conversions": {},
+    "price": "14.50",
+    "category": "Packaging",
+    "sku_norm": "PKGWRP1880",
+    "mpn_norm": "PPSW1880",
+    "gtin_norm": "810045200019",
+    "attributes": {
+      "color": "clear",
+      "thickness_mil": 0.8,
+      "pack_count": 4,
+      "dim_in": 18.0,
+      "dims_in": [
+        18.0,
+        18000.0
+      ]
+    }
+  },
+  {
+    "sku": "PKG-WRP-20-80",
+    "description": "Clear Machine Stretch Wrap Film 20in x 5000ft 80 Gauge",
+    "brand": "PackPro",
+    "mpn": "PP-SW2080",
+    "gtin": "810045200026",
+    "uom": "RL",
+    "pack_qty": 1,
+    "sellable_uoms": [
+      "RL"
+    ],
+    "conversions": {},
+    "price": "54.00",
+    "category": "Packaging",
+    "sku_norm": "PKGWRP2080",
+    "mpn_norm": "PPSW2080",
+    "gtin_norm": "810045200026",
+    "attributes": {
+      "color": "clear",
+      "thickness_mil": 0.8,
+      "dim_in": 20.0,
+      "dims_in": [
+        20.0,
+        60000.0
+      ]
+    }
+  },
+  {
+    "sku": "PKG-WRP-18-63",
+    "description": "Black Opaque Hand Stretch Wrap Film 18in x 1500ft 63 Gauge",
+    "brand": "PackPro",
+    "mpn": "PP-SW1863B",
+    "gtin": "810045200033",
+    "uom": "RL",
+    "pack_qty": 4,
+    "sellable_uoms": [
+      "RL",
+      "CS"
+    ],
+    "conversions": {},
+    "price": "17.25",
+    "category": "Packaging",
+    "sku_norm": "PKGWRP1863",
+    "mpn_norm": "PPSW1863B",
+    "gtin_norm": "810045200033",
+    "attributes": {
+      "color": "black",
+      "thickness_mil": 0.63,
+      "dim_in": 18.0,
+      "dims_in": [
+        18.0,
+        18000.0
+      ]
+    }
+  },
+  {
+    "sku": "PKG-TAPE-2-CLR",
+    "description": "Clear Acrylic Carton Sealing Tape 2in x 110yd 2 mil 36/Case",
+    "brand": "SealFast",
+    "mpn": "SF-AC2110",
+    "gtin": "810045200040",
+    "uom": "CS",
+    "pack_qty": 36,
+    "sellable_uoms": [
+      "CS"
+    ],
+    "conversions": {
+      "RL": {
+        "to": "CS",
+        "divide_by": 36
+      },
+      "EA": {
+        "to": "CS",
+        "divide_by": 36
+      }
+    },
+    "price": "52.00",
+    "category": "Packaging",
+    "sku_norm": "PKGTAPE2CLR",
+    "mpn_norm": "SFAC2110",
+    "gtin_norm": "810045200040",
+    "attributes": {
+      "color": "clear",
+      "material": "acrylic",
+      "thickness_mil": 2.0,
+      "pack_count": 36,
+      "dim_in": 2.0
+    }
+  },
+  {
+    "sku": "PKG-TAPE-3-KRF",
+    "description": "Reinforced Kraft Water-Activated Gummed Tape 3in x 450ft Brown 10/Case",
+    "brand": "SealFast",
+    "mpn": "SF-WAT3450",
+    "gtin": "810045200057",
+    "uom": "CS",
+    "pack_qty": 10,
+    "sellable_uoms": [
+      "CS"
+    ],
+    "conversions": {
+      "RL": {
+        "to": "CS",
+        "divide_by": 10
+      }
+    },
+    "price": "64.00",
+    "category": "Packaging",
+    "sku_norm": "PKGTAPE3KRF",
+    "mpn_norm": "SFWAT3450",
+    "gtin_norm": "810045200057",
+    "attributes": {
+      "color": "brown",
+      "material": "kraft",
+      "pack_count": 10,
+      "dim_in": 3.0,
+      "dims_in": [
+        3.0,
+        5400.0
+      ]
+    }
+  },
+  {
+    "sku": "PKG-BOX-121212",
+    "description": "Corrugated Kraft Shipping Box 12in x 12in x 12in 32 ECT 25/Bundle",
+    "brand": "BoxCraft",
+    "mpn": "BC-121212",
+    "gtin": "810045200064",
+    "uom": "BDL",
+    "pack_qty": 25,
+    "sellable_uoms": [
+      "BDL"
+    ],
+    "conversions": {
+      "EA": {
+        "to": "BDL",
+        "divide_by": 25
+      }
+    },
+    "price": "24.75",
+    "category": "Packaging",
+    "sku_norm": "PKGBOX121212",
+    "mpn_norm": "BC121212",
+    "gtin_norm": "810045200064",
+    "attributes": {
+      "material": "kraft",
+      "dim_in": 12.0
+    }
+  },
+  {
+    "sku": "PKG-BOX-181212",
+    "description": "Corrugated Kraft Shipping Box 18in x 12in x 12in 32 ECT 25/Bundle",
+    "brand": "BoxCraft",
+    "mpn": "BC-181212",
+    "gtin": "810045200071",
+    "uom": "BDL",
+    "pack_qty": 25,
+    "sellable_uoms": [
+      "BDL"
+    ],
+    "conversions": {
+      "EA": {
+        "to": "BDL",
+        "divide_by": 25
+      }
+    },
+    "price": "31.50",
+    "category": "Packaging",
+    "sku_norm": "PKGBOX181212",
+    "mpn_norm": "BC181212",
+    "gtin_norm": "810045200071",
+    "attributes": {
+      "material": "kraft",
+      "dim_in": 18.0,
+      "dims_in": [
+        12.0,
+        18.0
+      ]
+    }
+  },
+  {
+    "sku": "PKG-BUB-12-316",
+    "description": "Clear Small Bubble Cushioning Wrap Roll 12in x 175ft Perforated",
+    "brand": "PackPro",
+    "mpn": "PP-BUB12",
+    "gtin": "810045200088",
+    "uom": "RL",
+    "pack_qty": 1,
+    "sellable_uoms": [
+      "RL"
+    ],
+    "conversions": {},
+    "price": "26.00",
+    "category": "Packaging",
+    "sku_norm": "PKGBUB12316",
+    "mpn_norm": "PPBUB12",
+    "gtin_norm": "810045200088",
+    "attributes": {
+      "size": "S",
+      "color": "clear",
+      "material": "bubble",
+      "dim_in": 12.0,
+      "dims_in": [
+        12.0,
+        2100.0
+      ]
+    }
+  },
+  {
+    "sku": "JAN-LIN-55-BLK",
+    "description": "Black Heavy Duty Trash Can Liner 55 Gallon 2 mil 100/Case",
+    "brand": "CleanLine",
+    "mpn": "CL-55BLK2",
+    "gtin": "810045300016",
+    "uom": "CS",
+    "pack_qty": 100,
+    "sellable_uoms": [
+      "CS"
+    ],
+    "conversions": {},
+    "price": "39.00",
+    "category": "JanSan",
+    "sku_norm": "JANLIN55BLK",
+    "mpn_norm": "CL55BLK2",
+    "gtin_norm": "810045300016",
+    "attributes": {
+      "color": "black",
+      "thickness_mil": 2.0,
+      "pack_count": 100,
+      "capacity_oz": 7040.0
+    }
+  },
+  {
+    "sku": "JAN-LIN-33-CLR",
+    "description": "Clear Poly Trash Can Liner 33 Gallon 1.2 mil 250/Case",
+    "brand": "CleanLine",
+    "mpn": "CL-33CLR12",
+    "gtin": "810045300023",
+    "uom": "CS",
+    "pack_qty": 250,
+    "sellable_uoms": [
+      "CS"
+    ],
+    "conversions": {},
+    "price": "34.25",
+    "category": "JanSan",
+    "sku_norm": "JANLIN33CLR",
+    "mpn_norm": "CL33CLR12",
+    "gtin_norm": "810045300023",
+    "attributes": {
+      "color": "clear",
+      "material": "poly",
+      "thickness_mil": 1.2,
+      "pack_count": 250,
+      "capacity_oz": 4224.0
+    }
+  },
+  {
+    "sku": "JAN-TWL-KRF-RL",
+    "description": "Brown Kraft Hardwound Roll Paper Towels 8in x 800ft 6/Case",
+    "brand": "CleanLine",
+    "mpn": "CL-HW8800",
+    "gtin": "810045300030",
+    "uom": "CS",
+    "pack_qty": 6,
+    "sellable_uoms": [
+      "CS"
+    ],
+    "conversions": {
+      "RL": {
+        "to": "CS",
+        "divide_by": 6
+      }
+    },
+    "price": "44.50",
+    "category": "JanSan",
+    "sku_norm": "JANTWLKRFRL",
+    "mpn_norm": "CLHW8800",
+    "gtin_norm": "810045300030",
+    "attributes": {
+      "color": "brown",
+      "material": "kraft",
+      "pack_count": 6,
+      "dim_in": 8.0,
+      "dims_in": [
+        8.0,
+        9600.0
+      ]
+    }
+  },
+  {
+    "sku": "JAN-TWL-WHT-MF",
+    "description": "White Multifold Paper Hand Towels 4000/Case",
+    "brand": "CleanLine",
+    "mpn": "CL-MF4000",
+    "gtin": "810045300047",
+    "uom": "CS",
+    "pack_qty": 16,
+    "sellable_uoms": [
+      "CS"
+    ],
+    "conversions": {
+      "PK": {
+        "to": "CS",
+        "divide_by": 16
+      }
+    },
+    "price": "36.80",
+    "category": "JanSan",
+    "sku_norm": "JANTWLWHTMF",
+    "mpn_norm": "CLMF4000",
+    "gtin_norm": "810045300047",
+    "attributes": {
+      "color": "white",
+      "material": "paper",
+      "pack_count": 4000
+    }
+  },
+  {
+    "sku": "JAN-BLC-1GAL",
+    "description": "Commercial Germicidal Bleach Disinfectant 1 Gallon Bottle 6/Case",
+    "brand": "PureChem",
+    "mpn": "PC-BLC128",
+    "gtin": "810045300054",
+    "uom": "CS",
+    "pack_qty": 6,
+    "sellable_uoms": [
+      "CS"
+    ],
+    "conversions": {
+      "EA": {
+        "to": "CS",
+        "divide_by": 6
+      },
+      "GAL": {
+        "to": "CS",
+        "divide_by": 6
+      }
+    },
+    "price": "27.60",
+    "category": "JanSan",
+    "sku_norm": "JANBLC1GAL",
+    "mpn_norm": "PCBLC128",
+    "gtin_norm": "810045300054",
+    "attributes": {
+      "material": "bleach",
+      "pack_count": 6,
+      "capacity_oz": 128.0
+    }
+  },
+  {
+    "sku": "JAN-DEG-1GAL",
+    "description": "Heavy Duty Citrus Industrial Degreaser 1 Gallon Bottle 4/Case",
+    "brand": "PureChem",
+    "mpn": "PC-DEG128",
+    "gtin": "810045300061",
+    "uom": "CS",
+    "pack_qty": 4,
+    "sellable_uoms": [
+      "CS"
+    ],
+    "conversions": {
+      "EA": {
+        "to": "CS",
+        "divide_by": 4
+      },
+      "GAL": {
+        "to": "CS",
+        "divide_by": 4
+      }
+    },
+    "price": "48.00",
+    "category": "JanSan",
+    "sku_norm": "JANDEG1GAL",
+    "mpn_norm": "PCDEG128",
+    "gtin_norm": "810045300061",
+    "attributes": {
+      "pack_count": 4,
+      "capacity_oz": 128.0
+    }
+  },
+  {
+    "sku": "JAN-CLH-MFB-16",
+    "description": "Blue Microfiber Cleaning Cloths 16in x 16in 12/Pack",
+    "brand": "CleanLine",
+    "mpn": "CL-MF16B",
+    "gtin": "810045300078",
+    "uom": "PK",
+    "pack_qty": 12,
+    "sellable_uoms": [
+      "PK",
+      "CS"
+    ],
+    "conversions": {
+      "EA": {
+        "to": "PK",
+        "divide_by": 12
+      }
+    },
+    "price": "15.00",
+    "category": "JanSan",
+    "sku_norm": "JANCLHMFB16",
+    "mpn_norm": "CLMF16B",
+    "gtin_norm": "810045300078",
+    "attributes": {
+      "color": "blue",
+      "material": "microfiber",
+      "pack_count": 12,
+      "dim_in": 16.0
+    }
+  },
+  {
+    "sku": "FDS-CUP-12OZ-WHT",
+    "description": "White Paper Hot Coffee Cups 12 oz 1000/Case",
+    "brand": "SafeServe",
+    "mpn": "SS-HC12W",
+    "gtin": "810045400013",
+    "uom": "CS",
+    "pack_qty": 1000,
+    "sellable_uoms": [
+      "CS"
+    ],
+    "conversions": {},
+    "price": "74.00",
+    "category": "Foodservice",
+    "sku_norm": "FDSCUP12OZWHT",
+    "mpn_norm": "SSHC12W",
+    "gtin_norm": "810045400013",
+    "attributes": {
+      "color": "white",
+      "material": "paper",
+      "pack_count": 1000,
+      "capacity_oz": 12.0
+    }
+  },
+  {
+    "sku": "FDS-CUP-16OZ-WHT",
+    "description": "White Paper Hot Coffee Cups 16 oz 1000/Case",
+    "brand": "SafeServe",
+    "mpn": "SS-HC16W",
+    "gtin": "810045400020",
+    "uom": "CS",
+    "pack_qty": 1000,
+    "sellable_uoms": [
+      "CS"
+    ],
+    "conversions": {},
+    "price": "86.00",
+    "category": "Foodservice",
+    "sku_norm": "FDSCUP16OZWHT",
+    "mpn_norm": "SSHC16W",
+    "gtin_norm": "810045400020",
+    "attributes": {
+      "color": "white",
+      "material": "paper",
+      "pack_count": 1000,
+      "capacity_oz": 16.0
+    }
+  },
+  {
+    "sku": "FDS-LID-1216-BLK",
+    "description": "Black Dome Sip-Through Hot Cup Lids Fits 12-16 oz 1000/Case",
+    "brand": "SafeServe",
+    "mpn": "SS-LD1216B",
+    "gtin": "810045400037",
+    "uom": "CS",
+    "pack_qty": 1000,
+    "sellable_uoms": [
+      "CS"
+    ],
+    "conversions": {},
+    "price": "41.50",
+    "category": "Foodservice",
+    "sku_norm": "FDSLID1216BLK",
+    "mpn_norm": "SSLD1216B",
+    "gtin_norm": "810045400037",
+    "attributes": {
+      "color": "black",
+      "pack_count": 1000,
+      "capacity_oz": 16.0
+    }
+  },
+  {
+    "sku": "FDS-FOIL-18-HD",
+    "description": "Heavy Duty Aluminum Foil Foodservice Roll 18in x 500ft",
+    "brand": "SafeServe",
+    "mpn": "SS-AF18500",
+    "gtin": "810045400044",
+    "uom": "RL",
+    "pack_qty": 1,
+    "sellable_uoms": [
+      "RL",
+      "BX"
+    ],
+    "conversions": {},
+    "price": "38.00",
+    "category": "Foodservice",
+    "sku_norm": "FDSFOIL18HD",
+    "mpn_norm": "SSAF18500",
+    "gtin_norm": "810045400044",
+    "attributes": {
+      "material": "aluminum",
+      "dim_in": 18.0,
+      "dims_in": [
+        18.0,
+        6000.0
+      ]
+    }
+  },
+  {
+    "sku": "FDS-CONT-32OZ-CLR",
+    "description": "Clear Polypropylene Deli Food Containers with Lids 32 oz 240/Case",
+    "brand": "SafeServe",
+    "mpn": "SS-DC32C",
+    "gtin": "810045400051",
+    "uom": "CS",
+    "pack_qty": 240,
+    "sellable_uoms": [
+      "CS"
+    ],
+    "conversions": {},
+    "price": "59.00",
+    "category": "Foodservice",
+    "sku_norm": "FDSCONT32OZCLR",
+    "mpn_norm": "SSDC32C",
+    "gtin_norm": "810045400051",
+    "attributes": {
+      "color": "clear",
+      "material": "polypropylene",
+      "pack_count": 240,
+      "capacity_oz": 32.0
+    }
+  },
+  {
+    "sku": "MRO-BLT-1420-1",
+    "description": "Stainless Steel Hex Head Bolt 1/4-20 x 1in 100/Box",
+    "brand": "FastenMax",
+    "mpn": "FM-HHB14201",
+    "gtin": "810045500010",
+    "uom": "BX",
+    "pack_qty": 100,
+    "sellable_uoms": [
+      "BX",
+      "EA"
+    ],
+    "conversions": {},
+    "price": "18.50",
+    "category": "MRO",
+    "sku_norm": "MROBLT14201",
+    "mpn_norm": "FMHHB14201",
+    "gtin_norm": "810045500010",
+    "attributes": {
+      "material": "stainless",
+      "pack_count": 100,
+      "dim_in": 1.0
+    }
+  },
+  {
+    "sku": "MRO-BLT-3816-2",
+    "description": "Stainless Steel Hex Head Bolt 3/8-16 x 2in 50/Box",
+    "brand": "FastenMax",
+    "mpn": "FM-HHB38162",
+    "gtin": "810045500027",
+    "uom": "BX",
+    "pack_qty": 50,
+    "sellable_uoms": [
+      "BX"
+    ],
+    "conversions": {},
+    "price": "29.00",
+    "category": "MRO",
+    "sku_norm": "MROBLT38162",
+    "mpn_norm": "FMHHB38162",
+    "gtin_norm": "810045500027",
+    "attributes": {
+      "material": "stainless",
+      "pack_count": 50,
+      "dim_in": 2.0
+    }
+  },
+  {
+    "sku": "MRO-GLS-CLR-SAF",
+    "description": "Clear Anti-Fog Polycarbonate Safety Glasses 12/Box",
+    "brand": "ToughGrip",
+    "mpn": "TG-SG12C",
+    "gtin": "810045500034",
+    "uom": "BX",
+    "pack_qty": 12,
+    "sellable_uoms": [
+      "BX"
+    ],
+    "conversions": {
+      "EA": {
+        "to": "BX",
+        "divide_by": 12
+      },
+      "PR": {
+        "to": "BX",
+        "divide_by": 12
+      }
+    },
+    "price": "33.00",
+    "category": "Safety",
+    "sku_norm": "MROGLSCLRSAF",
+    "mpn_norm": "TGSG12C",
+    "gtin_norm": "810045500034",
+    "attributes": {
+      "color": "clear",
+      "pack_count": 12
+    }
+  },
+  {
+    "sku": "MRO-EAR-ORG-200",
+    "description": "Orange Uncorded Foam Earplugs NRR 32 200 Pairs/Box",
+    "brand": "ToughGrip",
+    "mpn": "TG-EP200",
+    "gtin": "810045500041",
+    "uom": "BX",
+    "pack_qty": 200,
+    "sellable_uoms": [
+      "BX"
+    ],
+    "conversions": {},
+    "price": "24.00",
+    "category": "Safety",
+    "sku_norm": "MROEARORG200",
+    "mpn_norm": "TGEP200",
+    "gtin_norm": "810045500041",
+    "attributes": {
+      "color": "orange",
+      "material": "foam"
+    }
+  },
+  {
+    "sku": "MRO-LUB-11OZ",
+    "description": "Multi-Purpose Industrial Penetrating Lubricant Spray 11 oz Can 12/Case",
+    "brand": "PureChem",
+    "mpn": "PC-LUB11",
+    "gtin": "810045500058",
+    "uom": "CS",
+    "pack_qty": 12,
+    "sellable_uoms": [
+      "CS"
+    ],
+    "conversions": {
+      "EA": {
+        "to": "CS",
+        "divide_by": 12
+      }
+    },
+    "price": "72.00",
+    "category": "MRO",
+    "sku_norm": "MROLUB11OZ",
+    "mpn_norm": "PCLUB11",
+    "gtin_norm": "810045500058",
+    "attributes": {
+      "pack_count": 12,
+      "capacity_oz": 11.0
+    }
+  },
+  {
+    "sku": "MRO-ZIP-8-BLK",
+    "description": "Black Nylon UV Cable Zip Ties 8in 50lb Tensile 100/Bag",
+    "brand": "FastenMax",
+    "mpn": "FM-ZT8B100",
+    "gtin": "810045500065",
+    "uom": "BG",
+    "pack_qty": 100,
+    "sellable_uoms": [
+      "BG"
+    ],
+    "conversions": {},
+    "price": "6.50",
+    "category": "MRO",
+    "sku_norm": "MROZIP8BLK",
+    "mpn_norm": "FMZT8B100",
+    "gtin_norm": "810045500065",
+    "attributes": {
+      "color": "black",
+      "pack_count": 100,
+      "dim_in": 8.0
+    }
+  },
+  {
+    "sku": "MRO-ZIP-14-WHT",
+    "description": "White Nylon Cable Zip Ties 14in 50lb Tensile 100/Bag",
+    "brand": "FastenMax",
+    "mpn": "FM-ZT14W100",
+    "gtin": "810045500072",
+    "uom": "BG",
+    "pack_qty": 100,
+    "sellable_uoms": [
+      "BG"
+    ],
+    "conversions": {},
+    "price": "11.00",
+    "category": "MRO",
+    "sku_norm": "MROZIP14WHT",
+    "mpn_norm": "FMZT14W100",
+    "gtin_norm": "810045500072",
+    "attributes": {
+      "color": "white",
+      "pack_count": 100,
+      "dim_in": 14.0
+    }
+  }
+]

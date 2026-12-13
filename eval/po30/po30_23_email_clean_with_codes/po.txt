@@ -1,0 +1,26 @@
+Subject: Purchase Order PO-30-0023 - Beacon Facilities
+From: Beacon Facilities <purchasing@buyer.example.com>
+
+Hi Order Desk,
+
+PO #: PO-30-0023
+Order Date: 2026-12-12
+Requested Ship Date: 2026-12-21
+Ship To: 400 Harbor Rd, Norfolk, VA 23510
+
+Please enter the following order:
+- 5 CS JAN-TWL-WHT-MF White Multifold Paper Hand Towels @ $36.80 = $184.00
+- 2 CS JAN-DEG-1GAL Citrus Industrial Degreaser 1 Gallon @ $48.00 = $96.00
+
+Subtotal: $280.00
+Total: $280.00
+
+Best regards,
+Jordan Mills
+Purchasing Lead | Beacon Facilities
+CONFIDENTIALITY NOTICE: This message is intended solely for the recipient.
+
+On Mon, Dec 7, 2026 at 10:15 AM Sales Desk <orders@vendor.example.com> wrote:
+> Hi Jordan,
+> Just checking if you need a restock of 50 CS black nitrile gloves or anything else?
+> Old PO #: PO-OLD-9999

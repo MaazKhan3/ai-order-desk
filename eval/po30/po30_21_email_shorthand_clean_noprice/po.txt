@@ -1,0 +1,23 @@
+Subject: Purchase Order PO-30-0021 - Eastside Distributors
+From: Eastside Distributors <purchasing@buyer.example.com>
+
+Hi Order Desk,
+
+PO #: PO-30-0021
+Order Date: 2026-12-12
+Requested Ship Date: 2026-12-19
+Ship To: 312 East St, Charlotte, NC 28202
+
+Please enter the following order:
+- 2 CS blue nitrile exam gloves large 4 mil
+- 10 RL clear hand stretch wrap film 18in 80 gauge
+
+Best regards,
+Jordan Mills
+Purchasing Lead | Eastside Distributors
+CONFIDENTIALITY NOTICE: This message is intended solely for the recipient.
+
+On Mon, Dec 7, 2026 at 10:15 AM Sales Desk <orders@vendor.example.com> wrote:
+> Hi Jordan,
+> Just checking if you need a restock of 50 CS black nitrile gloves or anything else?
+> Old PO #: PO-OLD-9999

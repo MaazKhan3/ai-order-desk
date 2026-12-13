@@ -1,0 +1,46 @@
+{
+  "po_id": "dev_18_email_uk_gbp_clean",
+  "filename": "po.txt",
+  "kind": "email",
+  "reference_date": "2026-12-12",
+  "demo_locale_override": "UK",
+  "header": {
+    "po_number": "PO-UK-2018",
+    "order_date": "2026-12-15",
+    "requested_ship_date": "2026-12-22",
+    "customer_name": "Thames Logistics Ltd",
+    "ship_to": "14 Docklands Road, London, E14 5AB",
+    "subtotal": null,
+    "tax": null,
+    "freight": null,
+    "total": null,
+    "currency": "GBP"
+  },
+  "expected_header_flags": [],
+  "lines": [
+    {
+      "line_no": 1,
+      "customer_part_number": "PKG-TAPE-2-CLR",
+      "description": "Clear Acrylic Carton Sealing Tape 2in",
+      "qty": "3",
+      "raw_qty": "3",
+      "uom": "CS",
+      "unit_price": null,
+      "line_total": null,
+      "expected_sku": "PKG-TAPE-2-CLR",
+      "expected_flags": []
+    },
+    {
+      "line_no": 2,
+      "customer_part_number": "JAN-TWL-WHT-MF",
+      "description": "White Multifold Paper Hand Towels",
+      "qty": "2",
+      "raw_qty": "2",
+      "uom": "CS",
+      "unit_price": null,
+      "line_total": null,
+      "expected_sku": "JAN-TWL-WHT-MF",
+      "expected_flags": []
+    }
+  ]
+}

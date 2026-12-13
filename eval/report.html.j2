@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AI Order Desk Evaluation Report — {{ eval_set }}</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 24px; color: #1e293b; background: #f8fafc; }
+    h1, h2 { margin-top: 24px; }
+    table { border-collapse: collapse; width: 100%; background: #fff; margin: 12px 0; box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+    th, td { border: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; font-size: 13px; }
+    th { background: #f1f5f9; }
+    .PASS { background: #dcfce7; color: #166534; font-weight: 700; }
+    .FAIL { background: #fee2e2; color: #991b1b; font-weight: 700; }
+    .PENDING_P5, .PENDING_P6, .PENDING_P7 { background: #fef9c3; color: #854d0e; font-weight: 600; }
+    code, pre { background: #f1f5f9; padding: 2px 5px; border-radius: 4px; font-size: 12px; }
+    pre { padding: 10px; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <h1>Evaluation Report: {{ eval_set }}</h1>
+  <p>Generated: <strong>{{ timestamp }}</strong> · POs scored: <strong>{{ report.po_count }}</strong> ·
+     P0–P4 Core Gate: <span class="{{ 'PASS' if report.p4_core_passed else 'FAIL' }}">{{ 'PASS' if report.p4_core_passed else 'FAIL' }}</span> ·
+     Full Stage 1 Gate: <span class="{{ 'PASS' if report.full_stage1_passed else 'FAIL' }}">{{ 'PASS' if report.full_stage1_passed else 'FAIL' }}</span>
+  </p>
+
+  <h2>10 Pass/Fail Criteria</h2>
+  <table>
+    <thead><tr><th>#</th><th>Criterion</th><th>Phase</th><th>Threshold</th><th>Measured</th><th>Status</th></tr></thead>
+    <tbody>
+      {% for c in report.criteria %}
+      <tr>
+        <td>{{ c.id }}</td>
+        <td>{{ c.name }}</td>
+        <td>{{ c.phase }}</td>
+        <td>{{ c.threshold }}</td>
+        <td>{{ c.value }}</td>
+        <td class="{{ c.status }}">{{ c.status }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>Per-Input-Type Breakdown</h2>
+  <table>
+    <thead><tr><th>Input Type</th><th>POs</th><th>Header Acc</th><th>Line Acc</th><th>False Greens</th></tr></thead>
+    <tbody>
+      {% for kind, stats in report.per_input_type.items() %}
+      <tr>
+        <td>{{ kind }}</td>
+        <td>{{ stats.pos }}</td>
+        <td>{{ stats.hdr_ok }}/{{ stats.hdr_tot }}</td>
+        <td>{{ stats.ln_ok }}/{{ stats.ln_tot }}</td>
+        <td class="{{ 'PASS' if stats.fg == 0 else 'FAIL' }}">{{ stats.fg }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>Retriever Ablation (Top-1 Hit Rate)</h2>
+  <table>
+    <thead><tr><th>Retriever</th><th>Hits</th><th>Total</th><th>Accuracy %</th></tr></thead>
+    <tbody>
+      {% for rname, stats in report.retriever_ablation.items() %}
+      <tr><td>{{ rname }}</td><td>{{ stats.hits }}</td><td>{{ stats.total }}</td><td>{{ stats.pct }}%</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>False Greens ({{ report.false_greens | length }})</h2>
+  {% if report.false_greens %}
+  <pre>{{ report.false_greens | tojson(indent=2) }}</pre>
+  {% else %}
+  <p class="PASS" style="display:inline-block;padding:6px 10px;">0 false greens — zero silent errors achieved.</p>
+  {% endif %}
+
+  <h2>Missing Expected Defects ({{ report.missing_defects | length }})</h2>
+  {% if report.missing_defects %}
+  <pre>{{ report.missing_defects | tojson(indent=2) }}</pre>
+  {% else %}
+  <p class="PASS" style="display:inline-block;padding:6px 10px;">100% defect recall — all injected defects caught.</p>
+  {% endif %}
+
+  <h2>Thresholds Snapshot</h2>
+  <pre>{{ report.thresholds | tojson(indent=2) }}</pre>
+
+  <h2>Per-PO Summary</h2>
+  <table>
+    <thead><tr><th>PO ID</th><th>Kind</th><th>Model</th><th>OCR</th><th>Sec</th><th>Green</th><th>Red</th><th>Header</th><th>Header Flags / Mismatches</th></tr></thead>
+    <tbody>
+      {% for po in report.po_summaries %}
+      <tr>
+        <td>{{ po.po_id }}</td>
+        <td>{{ po.kind }}</td>
+        <td>{{ po.model_used }}</td>
+        <td>{{ po.ocr_backend or '-' }}</td>
+        <td>{{ po.seconds }}</td>
+        <td>{{ po.green }}</td>
+        <td>{{ po.red }}</td>
+        <td>{{ po.header_status }}</td>
+        <td>{{ po.header_flags }} {{ po.header_mismatches }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>

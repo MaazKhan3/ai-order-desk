@@ -1,0 +1,46 @@
+{
+  "po_id": "po30_24_email_uk_clean",
+  "filename": "po.txt",
+  "kind": "email",
+  "reference_date": "2026-12-12",
+  "demo_locale_override": "UK",
+  "header": {
+    "po_number": "PO-UK-3024",
+    "order_date": "2026-12-14",
+    "requested_ship_date": "2026-12-21",
+    "customer_name": "Midlands Pack Ltd",
+    "ship_to": "22 Aston Rd, Birmingham, B6 4UH",
+    "subtotal": null,
+    "tax": null,
+    "freight": null,
+    "total": null,
+    "currency": "GBP"
+  },
+  "expected_header_flags": [],
+  "lines": [
+    {
+      "line_no": 1,
+      "customer_part_number": "PKG-TAPE-2-CLR",
+      "description": "Clear Acrylic Carton Tape 2in",
+      "qty": "4",
+      "raw_qty": "4",
+      "uom": "CS",
+      "unit_price": null,
+      "line_total": null,
+      "expected_sku": "PKG-TAPE-2-CLR",
+      "expected_flags": []
+    },
+    {
+      "line_no": 2,
+      "customer_part_number": "GLV-NIT-BLK-L",
+      "description": "Black Nitrile Industrial Gloves Large 6 mil",
+      "qty": "6",
+      "raw_qty": "6",
+      "uom": "BX",
+      "unit_price": null,
+      "line_total": null,
+      "expected_sku": "GLV-NIT-BLK-L",
+      "expected_flags": []
+    }
+  ]
+}

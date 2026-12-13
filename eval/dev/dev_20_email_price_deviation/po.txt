@@ -1,0 +1,17 @@
+Subject: Purchase Order PO-2026-1020 - Redwood Industrial
+From: Redwood Industrial <purchasing@buyer.example.com>
+
+Hi Order Desk,
+
+PO #: PO-2026-1020
+Order Date: 2026-12-12
+Requested Ship Date: 2026-12-21
+Ship To: 305 Pine Ave, Sacramento, CA 95814
+
+Please enter the following order:
+- 2 CS GLV-NIT-BLU-S Blue Nitrile Exam Gloves Small 4 mil @ $45.00 = $90.00
+
+Best regards,
+Jordan Mills
+Purchasing Lead | Redwood Industrial
+CONFIDENTIALITY NOTICE: This message is intended solely for the recipient.

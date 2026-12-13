@@ -1,0 +1,269 @@
+{% if error_message %}
+<article style="background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;">
+  <strong>Could not process document:</strong> {{ error_message }}
+</article>
+{% else %}
+
+{% if confirmed_banner %}
+<div class="od-toast-confirmed" data-testid="confirm-toast">
+  🔵 {{ confirmed_banner }}
+</div>
+{% endif %}
+
+<div id="od-kpi-bar" class="od-kpi-bar" data-testid="kpi-bar" data-est-minutes="{{ est_minutes_saved }}">
+  <div class="od-kpi-metrics">
+    <span><strong>{{ order.lines | length }}</strong> lines</span>
+    <span class="pill pill-green">🟢 {{ order.green_count }} green</span>
+    <span class="pill pill-red">🔴 {{ order.red_count }} need review</span>
+    {% if order.confirmed_count > 0 %}
+    <span class="pill pill-blue">🔵 {{ order.confirmed_count }} confirmed</span>
+    {% endif %}
+    <span>⏱ Read in <strong>{{ order.processing_seconds }}s</strong></span>
+    <span>⚡ Est. <strong>{{ est_minutes_saved }} min</strong> of typing saved</span>
+  </div>
+  <div style="font-size:0.78rem;color:#94a3b8;">
+    {{ order.input_type }} · {{ order.model_used }}{% if order.ocr_backend %} · OCR: {{ order.ocr_backend }}{% endif %}
+  </div>
+</div>
+
+<div class="od-export-bar" data-testid="export-bar">
+  <div>
+    {% if order.export_enabled %}
+      <span class="pill pill-green" data-testid="export-unlocked-badge">✓ Ready for 1-Click ERP Export (0 red guardrails)</span>
+    {% else %}
+      <span class="od-export-locked" data-testid="export-locked-badge" title="Every red line and header flag must be resolved before export">
+        🔒 Export locked — resolve {{ order.red_count }} red line(s){% if order.header.status.value == 'RED' %} + header flag(s){% endif %} first
+      </span>
+    {% endif %}
+  </div>
+  <div class="od-export-buttons">
+    {% if order.export_enabled %}
+      {% if demo.locale == 'UK' %}
+        <a role="button" data-testid="export-xero" href="/demo/{{ demo.slug }}/uploads/{{ order.upload_id }}/export/xero">Download Xero CSV</a>
+        <a role="button" class="secondary" data-testid="export-qbo" href="/demo/{{ demo.slug }}/uploads/{{ order.upload_id }}/export/qbo">Download QuickBooks Online CSV</a>
+      {% else %}
+        <a role="button" data-testid="export-qbo" href="/demo/{{ demo.slug }}/uploads/{{ order.upload_id }}/export/qbo">Download QuickBooks Online CSV</a>
+        <a role="button" class="secondary" data-testid="export-xero" href="/demo/{{ demo.slug }}/uploads/{{ order.upload_id }}/export/xero">Download Xero CSV</a>
+      {% endif %}
+      <a role="button" class="outline" data-testid="export-xlsx" href="/demo/{{ demo.slug }}/uploads/{{ order.upload_id }}/export/xlsx">Download Generic Sales Order XLSX</a>
+    {% else %}
+      <button type="button" disabled title="Resolve all red lines to unlock ERP export" data-testid="export-qbo-disabled">QuickBooks Online CSV</button>
+      <button type="button" class="secondary" disabled title="Resolve all red lines to unlock ERP export" data-testid="export-xero-disabled">Xero CSV</button>
+      <button type="button" class="outline" disabled title="Resolve all red lines to unlock ERP export" data-testid="export-xlsx-disabled">Generic Sales Order XLSX</button>
+    {% endif %}
+  </div>
+</div>
+
+<div class="od-split">
+  <!-- LEFT PANE: SOURCE VIEWER -->
+  <div class="od-pane" data-testid="source-pane">
+    <h3>
+      <span>📄 Source Document ({{ order.filename }})</span>
+      <small style="color:#64748b;font-weight:400;">Click any field/line on the right to pulse source</small>
+    </h3>
+    <div class="od-source-scroll">
+      {% if page_numbers %}
+        {% for pnum in page_numbers %}
+        <div class="od-pdf-page">
+          <img src="/demo/{{ demo.slug }}/uploads/{{ order.upload_id }}/page/{{ pnum }}.png" alt="PO Page {{ pnum }}">
+          {% for hl in pdf_highlights %}
+            {% if hl.page == pnum %}
+            <div
+              class="od-bbox-hl"
+              data-hl-key="{{ hl.key }}"
+              title="{{ hl.label }}: {{ hl.snippet }}"
+              style="left:{{ hl.left }}%;top:{{ hl.top }}%;width:{{ hl.width }}%;height:{{ hl.height }}%;"
+            ></div>
+            {% endif %}
+          {% endfor %}
+        </div>
+        {% endfor %}
+      {% elif sheet_grid %}
+        <table class="od-sheet-table" data-testid="sheet-preview">
+          <thead>
+            <tr>
+              <th>#</th>
+              {% for col_letter in sheet_col_letters %}
+              <th>{{ col_letter }}</th>
+              {% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in sheet_grid %}
+            {% set r_num = loop.index %}
+            <tr>
+              <th>{{ r_num }}</th>
+              {% for cell_val in row %}
+              {% set cref = sheet_name ~ '!' ~ sheet_col_letters[loop.index0] ~ r_num %}
+              <td
+                data-cell="{{ cref }}"
+                {% if cref in sheet_hl_cells %}class="hl-cell" data-hl-key="{{ sheet_hl_cells[cref] }}"{% endif %}
+              >{{ cell_val }}</td>
+              {% endfor %}
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <pre class="od-email-pre" data-testid="email-preview">{{ email_highlighted_html | safe }}</pre>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- RIGHT PANE: EXTRACTED & VALIDATED ORDER -->
+  <div class="od-pane" data-testid="order-pane">
+    <h3>
+      <span>📋 Validated Sales Order Draft</span>
+      {% if order.header.status.value == 'GREEN' %}
+        <span class="pill pill-green">Header: 🟢 GREEN</span>
+      {% else %}
+        <span class="pill pill-red">Header: 🔴 {{ order.header.reason_codes | join(', ') }}</span>
+      {% endif %}
+    </h3>
+
+    <div class="od-header-grid">
+      <div class="od-hfield" onclick="odPulseHighlight('hdr_po_number', '{{ header_cells.get('po_number', '') }}')">
+        <label>PO Number</label>
+        <div class="val">{{ order.header.po_number or '— Missing —' }}</div>
+      </div>
+      <div class="od-hfield" onclick="odPulseHighlight('hdr_order_date', '{{ header_cells.get('order_date', '') }}')">
+        <label>Order Date</label>
+        <div class="val">{{ order.header.order_date or '—' }}</div>
+      </div>
+      <div class="od-hfield" onclick="odPulseHighlight('hdr_requested_ship_date', '{{ header_cells.get('requested_ship_date', '') }}')">
+        <label>Req. Ship Date</label>
+        <div class="val">{{ order.header.requested_ship_date or '—' }}</div>
+      </div>
+      <div class="od-hfield" onclick="odPulseHighlight('hdr_customer_name', '{{ header_cells.get('customer_name', '') }}')">
+        <label>Customer</label>
+        <div class="val">{{ order.header.customer_name or '—' }}</div>
+      </div>
+      <div class="od-hfield" style="grid-column: span 2;" onclick="odPulseHighlight('hdr_ship_to', '{{ header_cells.get('ship_to', '') }}')">
+        <label>Ship To</label>
+        <div class="val">{{ order.header.ship_to or '— Missing —' }}</div>
+      </div>
+      <div class="od-hfield" onclick="odPulseHighlight('hdr_total', '{{ header_cells.get('total', '') }}')">
+        <label>Total ({{ order.header.currency or demo.currency }})</label>
+        <div class="val">{{ order.header.total or order.header.subtotal or 'Catalog-priced' }}</div>
+      </div>
+    </div>
+
+    <div style="overflow-x:auto;">
+      <table class="od-lines-table" data-testid="lines-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Customer Text → Matched SKU</th>
+            <th>Qty / UoM</th>
+            <th>Unit Price</th>
+            <th>Total</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for ln in order.lines %}
+          {% set line_cell = line_cells.get(ln.line_no, '') %}
+          <tr
+            class="od-line-row {% if ln.status.value == 'RED' %}row-red{% elif ln.status.value == 'CONFIRMED' %}row-confirmed{% endif %}"
+            data-testid="line-row-{{ ln.line_no }}"
+            onclick="odPulseHighlight('line_{{ ln.line_no }}', '{{ line_cell }}')"
+          >
+            <td><strong>{{ ln.line_no }}</strong></td>
+            <td>
+              <div style="font-size:0.78rem;color:#64748b;">
+                {% if ln.customer_part_number %}<code>{{ ln.customer_part_number }}</code> · {% endif %}{{ ln.description or '—' }}
+              </div>
+              {% if ln.matched_sku %}
+                <div style="margin-top:0.2rem;">
+                  <strong>→ {{ ln.matched_sku }}</strong>
+                  <span class="pill pill-muted" style="font-size:0.68rem;">{{ ln.match_method.value }}</span>
+                </div>
+                <div style="font-size:0.76rem;color:#334155;">{{ ln.matched_description or '' }}</div>
+              {% else %}
+                <div style="margin-top:0.2rem;color:#991b1b;font-weight:700;">→ Unmatched — choose SKU below</div>
+              {% endif %}
+            </td>
+            <td>
+              <strong>{{ ln.qty or ln.raw_qty or '—' }}</strong> {{ ln.uom or ln.raw_uom or '' }}
+              {% if ln.uom_conversion_note %}
+              <div><span class="pill pill-amber" style="font-size:0.68rem;">{{ ln.uom_conversion_note }}</span></div>
+              {% endif %}
+            </td>
+            <td>
+              {{ ln.unit_price or '—' }}
+              {% if ln.price_source == 'catalog' %}
+              <div><span class="pill pill-blue" style="font-size:0.66rem;">catalog price</span></div>
+              {% endif %}
+            </td>
+            <td><strong>{{ ln.line_total or '—' }}</strong></td>
+            <td>
+              {% if ln.status.value == 'GREEN' %}
+                <span class="pill pill-green" data-testid="line-status-{{ ln.line_no }}">🟢 GREEN</span>
+              {% elif ln.status.value == 'CONFIRMED' %}
+                <span class="pill pill-blue" data-testid="line-status-{{ ln.line_no }}">🔵 CONFIRMED</span>
+              {% else %}
+                <span class="pill pill-red" data-testid="line-status-{{ ln.line_no }}">🔴 RED</span>
+              {% endif %}
+            </td>
+          </tr>
+
+          {% if ln.status.value == 'RED' %}
+          <tr>
+            <td colspan="6" class="od-red-drawer" data-testid="red-drawer-{{ ln.line_no }}">
+              <div class="od-reason-list">
+                {% for rc in ln.reason_codes %}
+                <span class="pill pill-red" title="{{ reason_labels.get(rc, rc) }}">⚠ {{ rc }}: {{ reason_labels.get(rc, rc) }}</span>
+                {% endfor %}
+              </div>
+              {% if ln.suggestions %}
+              <div style="font-size:0.8rem;font-weight:700;margin-bottom:0.4rem;">Top-3 Suggested SKUs (click to confirm &amp; save to customer cross-reference):</div>
+              <div class="od-sugg-grid">
+                {% for s in ln.suggestions %}
+                <div class="od-sugg-card">
+                  <div>
+                    <strong>{{ s.sku }}</strong> — {{ s.description }}
+                    <span style="color:#64748b;font-size:0.76rem;">({{ s.uom }}{% if s.price %} · {{ s.price }}{% endif %} · score {{ '%.2f'|format(s.fused_score) }})</span>
+                    {% if s.why_chips %}
+                    <div class="od-chips">
+                      {% for chip in s.why_chips %}
+                      <span class="od-chip">{{ chip }}</span>
+                      {% endfor %}
+                    </div>
+                    {% endif %}
+                  </div>
+                  <button
+                    type="button"
+                    data-testid="confirm-sugg-{{ ln.line_no }}-{{ loop.index }}"
+                    hx-post="/demo/{{ demo.slug }}/uploads/{{ order.upload_id }}/confirm-ui"
+                    hx-vals='{"line_no": {{ ln.line_no }}, "sku": "{{ s.sku }}", "save_xref": true}'
+                    hx-target="#review-stage"
+                    hx-swap="innerHTML"
+                  >
+                    Select &amp; Save XRef
+                  </button>
+                </div>
+                {% endfor %}
+              </div>
+              {% elif ln.matched_sku %}
+              <button
+                type="button"
+                data-testid="confirm-override-{{ ln.line_no }}"
+                hx-post="/demo/{{ demo.slug }}/uploads/{{ order.upload_id }}/confirm-ui"
+                hx-vals='{"line_no": {{ ln.line_no }}, "sku": "{{ ln.matched_sku }}", "save_xref": false}'
+                hx-target="#review-stage"
+                hx-swap="innerHTML"
+                style="width:auto;padding:0.35rem 0.8rem;font-size:0.8rem;margin:0;"
+              >
+                Approve Flagged Line ({{ ln.matched_sku }})
+              </button>
+              {% endif %}
+            </td>
+          </tr>
+          {% endif %}
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endif %}

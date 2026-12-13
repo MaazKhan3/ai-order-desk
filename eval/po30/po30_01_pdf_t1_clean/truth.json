@@ -1,0 +1,58 @@
+{
+  "po_id": "po30_01_pdf_t1_clean",
+  "filename": "po.pdf",
+  "kind": "digital_pdf",
+  "reference_date": "2026-12-12",
+  "demo_locale_override": "USE_DEMO",
+  "header": {
+    "po_number": "PO-30-0001",
+    "order_date": "2026-12-10",
+    "requested_ship_date": "2026-12-20",
+    "customer_name": "Midwest Logistics LLC",
+    "ship_to": "420 Industrial Pkwy, Columbus, OH 43228",
+    "subtotal": "346.50",
+    "tax": null,
+    "freight": null,
+    "total": "346.50",
+    "currency": "USD"
+  },
+  "expected_header_flags": [],
+  "lines": [
+    {
+      "line_no": 1,
+      "customer_part_number": "MWL-9001",
+      "description": "Blue Nitrile Exam Gloves Large 4 mil",
+      "qty": "3",
+      "raw_qty": "3",
+      "uom": "CS",
+      "unit_price": "68.50",
+      "line_total": "205.50",
+      "expected_sku": "GLV-NIT-BLU-L",
+      "expected_flags": []
+    },
+    {
+      "line_no": 2,
+      "customer_part_number": "MWL-9002",
+      "description": "Clear Hand Stretch Wrap 18in 80ga",
+      "qty": "6",
+      "raw_qty": "6",
+      "uom": "RL",
+      "unit_price": "14.50",
+      "line_total": "87.00",
+      "expected_sku": "PKG-WRP-18-80",
+      "expected_flags": []
+    },
+    {
+      "line_no": 3,
+      "customer_part_number": "PKG-WRP-20-80",
+      "description": "Clear Machine Stretch Wrap 20in 80ga",
+      "qty": "1",
+      "raw_qty": "1",
+      "uom": "RL",
+      "unit_price": "54.00",
+      "line_total": "54.00",
+      "expected_sku": "PKG-WRP-20-80",
+      "expected_flags": []
+    }
+  ]
+}

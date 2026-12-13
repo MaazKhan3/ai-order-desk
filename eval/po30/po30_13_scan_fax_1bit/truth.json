@@ -1,0 +1,34 @@
+{
+  "po_id": "po30_13_scan_fax_1bit",
+  "filename": "po_scan.pdf",
+  "kind": "scanned_pdf",
+  "reference_date": "2026-12-12",
+  "demo_locale_override": "USE_DEMO",
+  "header": {
+    "po_number": "PO-30-0013",
+    "order_date": "2026-12-11",
+    "requested_ship_date": "2026-12-22",
+    "customer_name": "Old Mill Paper Co",
+    "ship_to": "88 Mill Rd, Richmond, VA 23219",
+    "subtotal": "168.00",
+    "tax": null,
+    "freight": null,
+    "total": "168.00",
+    "currency": "USD"
+  },
+  "expected_header_flags": [],
+  "lines": [
+    {
+      "line_no": 1,
+      "customer_part_number": "GLV-VIN-CLR-L",
+      "description": "Clear Vinyl Foodservice Gloves Large",
+      "qty": "4",
+      "raw_qty": "4",
+      "uom": "CS",
+      "unit_price": "42.00",
+      "line_total": "168.00",
+      "expected_sku": "GLV-VIN-CLR-L",
+      "expected_flags": []
+    }
+  ]
+}

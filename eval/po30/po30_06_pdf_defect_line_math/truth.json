@@ -1,0 +1,48 @@
+{
+  "po_id": "po30_06_pdf_defect_line_math",
+  "filename": "po.pdf",
+  "kind": "digital_pdf",
+  "reference_date": "2026-12-12",
+  "demo_locale_override": "USE_DEMO",
+  "header": {
+    "po_number": "PO-30-0006",
+    "order_date": "2026-12-12",
+    "requested_ship_date": "2026-12-23",
+    "customer_name": "Ironclad Supply",
+    "ship_to": "330 Steel Dr, Cleveland, OH 44114",
+    "subtotal": "214.00",
+    "tax": null,
+    "freight": null,
+    "total": "214.00",
+    "currency": "USD"
+  },
+  "expected_header_flags": [],
+  "lines": [
+    {
+      "line_no": 1,
+      "customer_part_number": "FDS-FOIL-18-HD",
+      "description": "Heavy Duty Aluminum Foil Roll 18in",
+      "qty": "4",
+      "raw_qty": "4",
+      "uom": "RL",
+      "unit_price": "38.00",
+      "line_total": "162.00",
+      "expected_sku": "FDS-FOIL-18-HD",
+      "expected_flags": [
+        "MATH_MISMATCH"
+      ]
+    },
+    {
+      "line_no": 2,
+      "customer_part_number": "PKG-TAPE-2-CLR",
+      "description": "Clear Acrylic Carton Tape 2in",
+      "qty": "1",
+      "raw_qty": "1",
+      "uom": "CS",
+      "unit_price": "52.00",
+      "line_total": "52.00",
+      "expected_sku": "PKG-TAPE-2-CLR",
+      "expected_flags": []
+    }
+  ]
+}

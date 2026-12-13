@@ -1,0 +1,48 @@
+{
+  "po_id": "dev_16_email_attr_conflict_xl",
+  "filename": "po.txt",
+  "kind": "email",
+  "reference_date": "2026-12-12",
+  "demo_locale_override": "USE_DEMO",
+  "header": {
+    "po_number": "PO-2026-1016",
+    "order_date": "2026-12-12",
+    "requested_ship_date": "2026-12-20",
+    "customer_name": "Coastal Med Supply",
+    "ship_to": "222 Ocean Blvd, Miami, FL 33131",
+    "subtotal": null,
+    "tax": null,
+    "freight": null,
+    "total": null,
+    "currency": "USD"
+  },
+  "expected_header_flags": [],
+  "lines": [
+    {
+      "line_no": 1,
+      "customer_part_number": null,
+      "description": "blue nitrile exam gloves XL 4 mil",
+      "qty": "3",
+      "raw_qty": "3",
+      "uom": "CS",
+      "unit_price": null,
+      "line_total": null,
+      "expected_sku": null,
+      "expected_flags": [
+        "SKU_ATTR_CONFLICT"
+      ]
+    },
+    {
+      "line_no": 2,
+      "customer_part_number": "GLV-NIT-BLK-L",
+      "description": "Black Nitrile Gloves Large 6 mil",
+      "qty": "4",
+      "raw_qty": "4",
+      "uom": "BX",
+      "unit_price": null,
+      "line_total": null,
+      "expected_sku": "GLV-NIT-BLK-L",
+      "expected_flags": []
+    }
+  ]
+}

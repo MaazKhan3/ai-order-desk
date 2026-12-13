@@ -1,0 +1,42 @@
+[
+  {
+    "customer_id": "Midwest Logistics LLC",
+    "customer_part_raw": "MWL-9001",
+    "sku": "GLV-NIT-BLU-L"
+  },
+  {
+    "customer_id": "Midwest Logistics LLC",
+    "customer_part_raw": "MWL-9002",
+    "sku": "PKG-WRP-18-80"
+  },
+  {
+    "customer_id": "Midwest Logistics LLC",
+    "customer_part_raw": "MWL-9003",
+    "sku": "PKG-TAPE-2-CLR"
+  },
+  {
+    "customer_id": "Harborview Catering Co",
+    "customer_part_raw": "HVC-4410",
+    "sku": "FDS-CUP-12OZ-WHT"
+  },
+  {
+    "customer_id": "Harborview Catering Co",
+    "customer_part_raw": "HVC-4412",
+    "sku": "FDS-LID-1216-BLK"
+  },
+  {
+    "customer_id": "Harborview Catering Co",
+    "customer_part_raw": "HVC-4420",
+    "sku": "FDS-FOIL-18-HD"
+  },
+  {
+    "customer_id": "*",
+    "customer_part_raw": "CUST-BLEACH-01",
+    "sku": "JAN-BLC-1GAL"
+  },
+  {
+    "customer_id": "*",
+    "customer_part_raw": "CUST-BOX12",
+    "sku": "PKG-BOX-121212"
+  }
+]

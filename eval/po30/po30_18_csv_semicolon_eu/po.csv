@@ -1,0 +1,12 @@
+PO Number;PO-30-0018;;;;
+Order Date;2026-12-12;;;;
+Requested Ship Date;2026-12-28;;;;
+Customer;Nordic Pack GmbH;;;;
+Ship To;75 Port Way, Newark, NJ 07105;;;;
+
+Part #;Description;Qty;UoM;Unit Price;Line Total
+PKG-BUB-12-316;Clear Small Bubble Wrap 12in;4;RL;€26,00;€104,00
+MRO-ZIP-14-WHT;White Nylon Cable Zip Ties 14in;10;BG;€11,00;€110,00
+
+;;;;Subtotal;€214,00
+;;;;Total;€214,00

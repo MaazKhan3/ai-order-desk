@@ -1,0 +1,46 @@
+{
+  "po_id": "po30_17_xlsx_clean_uom_conv",
+  "filename": "po.xlsx",
+  "kind": "xlsx",
+  "reference_date": "2026-12-12",
+  "demo_locale_override": "USE_DEMO",
+  "header": {
+    "po_number": "PO-30-0017",
+    "order_date": "2026-12-12",
+    "requested_ship_date": "2026-12-22",
+    "customer_name": "Clearwater Facility",
+    "ship_to": "102 Spring St, Orlando, FL 32801",
+    "subtotal": "147.60",
+    "tax": null,
+    "freight": null,
+    "total": "147.60",
+    "currency": "USD"
+  },
+  "expected_header_flags": [],
+  "lines": [
+    {
+      "line_no": 1,
+      "customer_part_number": "CUST-BLEACH-01",
+      "description": "Commercial Germicidal Bleach 1 Gallon",
+      "qty": "2",
+      "raw_qty": "12",
+      "uom": "CS",
+      "unit_price": "4.60",
+      "line_total": "55.20",
+      "expected_sku": "JAN-BLC-1GAL",
+      "expected_flags": []
+    },
+    {
+      "line_no": 2,
+      "customer_part_number": "JAN-DEG-1GAL",
+      "description": "Citrus Industrial Degreaser 1 Gallon",
+      "qty": "2",
+      "raw_qty": "8",
+      "uom": "CS",
+      "unit_price": "11.55",
+      "line_total": "92.40",
+      "expected_sku": "JAN-DEG-1GAL",
+      "expected_flags": []
+    }
+  ]
+}

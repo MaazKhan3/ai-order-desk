@@ -1,0 +1,18 @@
+Subject: Purchase Order PO-2026-1017 - Cornerstone Bistro
+From: Cornerstone Bistro <purchasing@buyer.example.com>
+
+Hi Order Desk,
+
+PO #: PO-2026-1017
+Order Date: 2026-12-12
+Requested Ship Date: 2026-12-18
+Ship To: 55 Market St, Denver, CO 80202
+
+Please enter the following order:
+- 2 CS the usual
+- 1 CS FDS-CUP-16OZ-WHT White Paper Hot Coffee Cups 16 oz
+
+Best regards,
+Jordan Mills
+Purchasing Lead | Cornerstone Bistro
+CONFIDENTIALITY NOTICE: This message is intended solely for the recipient.

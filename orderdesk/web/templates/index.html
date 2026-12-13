@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}AI Order Desk — Stage 1 Demo Portal{% endblock %}
+
+{% block content %}
+<header class="od-hero">
+  <div>
+    <h1>AI Order Desk — "Your PO → Your Order"</h1>
+    <p class="od-sub">Done-for-you AI order entry for independent wholesale distributors. Deterministic guardrails · Zero silent errors.</p>
+  </div>
+  <div class="od-privacy-banner">
+    🔒 All uploaded POs auto-delete within <strong>{{ ttl_hours }} hours</strong>.
+  </div>
+</header>
+
+<section class="od-pane">
+  <h3>Personalized Prospect Demos ({{ demos | length }})</h3>
+  {% if demos %}
+  <table>
+    <thead>
+      <tr><th>Company</th><th>Catalog SKUs</th><th>Locale / Currency</th><th>Demo Page</th></tr>
+    </thead>
+    <tbody>
+      {% for d in demos %}
+      <tr>
+        <td><strong>{{ d.company_name }}</strong></td>
+        <td>{{ d.catalog_size }}</td>
+        <td>{{ d.locale }} / {{ d.currency }}</td>
+        <td><a role="button" href="/demo/{{ d.slug }}" style="padding:0.35rem 0.75rem;font-size:0.82rem;margin:0;">Open 2-Minute Demo →</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No demos onboarded yet. Run <code>uv run orderdesk onboard --company "Acme Supply" --slug acme --source catalog.csv</code>.</p>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,36 @@
+{
+  "po_id": "po30_08_pdf_defect_missing_shipto",
+  "filename": "po.pdf",
+  "kind": "digital_pdf",
+  "reference_date": "2026-12-12",
+  "demo_locale_override": "USE_DEMO",
+  "header": {
+    "po_number": "PO-30-0008",
+    "order_date": "2026-12-12",
+    "requested_ship_date": "2026-12-26",
+    "customer_name": "Silverline Distribution",
+    "ship_to": null,
+    "subtotal": "118.00",
+    "tax": null,
+    "freight": null,
+    "total": "118.00",
+    "currency": "USD"
+  },
+  "expected_header_flags": [
+    "MISSING_SHIP_TO"
+  ],
+  "lines": [
+    {
+      "line_no": 1,
+      "customer_part_number": "FDS-CONT-32OZ-CLR",
+      "description": "Clear Deli Food Containers 32 oz",
+      "qty": "2",
+      "raw_qty": "2",
+      "uom": "CS",
+      "unit_price": "59.00",
+      "line_total": "118.00",
+      "expected_sku": "FDS-CONT-32OZ-CLR",
+      "expected_flags": []
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "po_id": "po30_14_scan_defect_ambiguous_date",
+  "filename": "po_scan.pdf",
+  "kind": "scanned_pdf",
+  "reference_date": "2026-12-12",
+  "demo_locale_override": null,
+  "header": {
+    "po_number": "PO-30-0014",
+    "order_date": null,
+    "requested_ship_date": null,
+    "customer_name": "Harbor Packaging",
+    "ship_to": "90 Dock St, Charleston, SC 29401",
+    "subtotal": "144.00",
+    "tax": null,
+    "freight": null,
+    "total": "144.00",
+    "currency": "USD"
+  },
+  "expected_header_flags": [
+    "AMBIGUOUS_DATE"
+  ],
+  "lines": [
+    {
+      "line_no": 1,
+      "customer_part_number": "MRO-LUB-11OZ",
+      "description": "Industrial Penetrating Lubricant 11 oz",
+      "qty": "2",
+      "raw_qty": "2",
+      "uom": "CS",
+      "unit_price": "72.00",
+      "line_total": "144.00",
+      "expected_sku": "MRO-LUB-11OZ",
+      "expected_flags": []
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+Subject: Purchase Order PO-UK-3024 - Midlands Pack Ltd
+From: Midlands Pack Ltd <purchasing@buyer.example.com>
+
+Hi Order Desk,
+
+PO #: PO-UK-3024
+Order Date: 14/12/2026
+Requested Ship Date: 21/12/2026
+Ship To: 22 Aston Rd, Birmingham, B6 4UH
+
+Please enter the following order:
+- 4 CS PKG-TAPE-2-CLR Clear Acrylic Carton Tape 2in
+- 6 BX GLV-NIT-BLK-L Black Nitrile Industrial Gloves Large 6 mil
+
+Best regards,
+Jordan Mills
+Purchasing Lead | Midlands Pack Ltd
+CONFIDENTIALITY NOTICE: This message is intended solely for the recipient.

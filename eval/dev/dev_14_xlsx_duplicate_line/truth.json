@@ -1,0 +1,48 @@
+{
+  "po_id": "dev_14_xlsx_duplicate_line",
+  "filename": "po.xlsx",
+  "kind": "xlsx",
+  "reference_date": "2026-12-12",
+  "demo_locale_override": "USE_DEMO",
+  "header": {
+    "po_number": "PO-2026-1014",
+    "order_date": "2026-12-12",
+    "requested_ship_date": "2026-12-22",
+    "customer_name": "Riverbend Services",
+    "ship_to": "400 Main St, Nashville, TN 37201",
+    "subtotal": "137.00",
+    "tax": null,
+    "freight": null,
+    "total": "137.00",
+    "currency": "USD"
+  },
+  "expected_header_flags": [],
+  "lines": [
+    {
+      "line_no": 1,
+      "customer_part_number": "GLV-NIT-BLU-M",
+      "description": "Blue Nitrile Exam Gloves Medium 4 mil",
+      "qty": "1",
+      "raw_qty": "1",
+      "uom": "CS",
+      "unit_price": "68.50",
+      "line_total": "68.50",
+      "expected_sku": "GLV-NIT-BLU-M",
+      "expected_flags": []
+    },
+    {
+      "line_no": 2,
+      "customer_part_number": "GLV-NIT-BLU-M",
+      "description": "Blue Nitrile Exam Gloves Medium 4 mil",
+      "qty": "1",
+      "raw_qty": "1",
+      "uom": "CS",
+      "unit_price": "68.50",
+      "line_total": "68.50",
+      "expected_sku": "GLV-NIT-BLU-M",
+      "expected_flags": [
+        "DUPLICATE_LINE"
+      ]
+    }
+  ]
+}

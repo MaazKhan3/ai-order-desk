@@ -1,0 +1,48 @@
+{
+  "po_id": "dev_03_pdf_math_mismatch",
+  "filename": "po.pdf",
+  "kind": "digital_pdf",
+  "reference_date": "2026-12-12",
+  "demo_locale_override": "USE_DEMO",
+  "header": {
+    "po_number": "PO-2026-1003",
+    "order_date": "2026-12-11",
+    "requested_ship_date": "2026-12-22",
+    "customer_name": "Apex Warehousing",
+    "ship_to": "1500 Freight Way, Newark, NJ 07114",
+    "subtotal": "255.00",
+    "tax": null,
+    "freight": null,
+    "total": "255.00",
+    "currency": "USD"
+  },
+  "expected_header_flags": [],
+  "lines": [
+    {
+      "line_no": 1,
+      "customer_part_number": "JAN-LIN-55-BLK",
+      "description": "Black Trash Can Liner 55 Gallon 2 mil",
+      "qty": "3",
+      "raw_qty": "3",
+      "uom": "CS",
+      "unit_price": "39.00",
+      "line_total": "127.00",
+      "expected_sku": "JAN-LIN-55-BLK",
+      "expected_flags": [
+        "MATH_MISMATCH"
+      ]
+    },
+    {
+      "line_no": 2,
+      "customer_part_number": "PKG-TAPE-3-KRF",
+      "description": "Kraft Gummed Tape 3in",
+      "qty": "2",
+      "raw_qty": "2",
+      "uom": "CS",
+      "unit_price": "64.00",
+      "line_total": "128.00",
+      "expected_sku": "PKG-TAPE-3-KRF",
+      "expected_flags": []
+    }
+  ]
+}

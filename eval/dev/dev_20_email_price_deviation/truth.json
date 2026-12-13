@@ -1,0 +1,36 @@
+{
+  "po_id": "dev_20_email_price_deviation",
+  "filename": "po.txt",
+  "kind": "email",
+  "reference_date": "2026-12-12",
+  "demo_locale_override": "USE_DEMO",
+  "header": {
+    "po_number": "PO-2026-1020",
+    "order_date": "2026-12-12",
+    "requested_ship_date": "2026-12-21",
+    "customer_name": "Redwood Industrial",
+    "ship_to": "305 Pine Ave, Sacramento, CA 95814",
+    "subtotal": null,
+    "tax": null,
+    "freight": null,
+    "total": null,
+    "currency": "USD"
+  },
+  "expected_header_flags": [],
+  "lines": [
+    {
+      "line_no": 1,
+      "customer_part_number": "GLV-NIT-BLU-S",
+      "description": "Blue Nitrile Exam Gloves Small 4 mil",
+      "qty": "2",
+      "raw_qty": "2",
+      "uom": "CS",
+      "unit_price": "45.00",
+      "line_total": "90.00",
+      "expected_sku": "GLV-NIT-BLU-S",
+      "expected_flags": [
+        "PRICE_DEVIATION"
+      ]
+    }
+  ]
+}

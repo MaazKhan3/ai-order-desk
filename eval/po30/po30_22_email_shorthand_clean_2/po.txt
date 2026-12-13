@@ -1,0 +1,18 @@
+Subject: Purchase Order PO-30-0022 - Greenleaf Janitorial
+From: Greenleaf Janitorial <purchasing@buyer.example.com>
+
+Hi Order Desk,
+
+PO #: PO-30-0022
+Order Date: 2026-12-12
+Requested Ship Date: 2026-12-20
+Ship To: 78 Elm St, Hartford, CT 06103
+
+Please enter the following order:
+- 4 CS black heavy duty trash can liner 55 gallon 2 mil
+- 5 PK blue microfiber cleaning cloths 16in
+
+Best regards,
+Jordan Mills
+Purchasing Lead | Greenleaf Janitorial
+CONFIDENTIALITY NOTICE: This message is intended solely for the recipient.

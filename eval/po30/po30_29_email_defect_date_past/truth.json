@@ -1,0 +1,36 @@
+{
+  "po_id": "po30_29_email_defect_date_past",
+  "filename": "po.txt",
+  "kind": "email",
+  "reference_date": "2026-12-12",
+  "demo_locale_override": "USE_DEMO",
+  "header": {
+    "po_number": "PO-30-0029",
+    "order_date": "2026-12-12",
+    "requested_ship_date": "2026-10-15",
+    "customer_name": "Valley Packaging",
+    "ship_to": "900 Valley Way, Phoenix, AZ 85004",
+    "subtotal": null,
+    "tax": null,
+    "freight": null,
+    "total": null,
+    "currency": "USD"
+  },
+  "expected_header_flags": [
+    "DATE_OUT_OF_RANGE"
+  ],
+  "lines": [
+    {
+      "line_no": 1,
+      "customer_part_number": "PKG-BOX-121212",
+      "description": "Corrugated Kraft Shipping Box 12x12x12",
+      "qty": "6",
+      "raw_qty": "6",
+      "uom": "BDL",
+      "unit_price": null,
+      "line_total": null,
+      "expected_sku": "PKG-BOX-121212",
+      "expected_flags": []
+    }
+  ]
+}

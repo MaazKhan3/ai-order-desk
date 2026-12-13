@@ -1,0 +1,50 @@
+{
+  "po_id": "dev_06_pdf_uom_fractional_and_M",
+  "filename": "po.pdf",
+  "kind": "digital_pdf",
+  "reference_date": "2026-12-12",
+  "demo_locale_override": "USE_DEMO",
+  "header": {
+    "po_number": "PO-2026-1006",
+    "order_date": "2026-12-12",
+    "requested_ship_date": "2026-12-26",
+    "customer_name": "Tri-State Janitorial",
+    "ship_to": "210 Oak St, Pittsburgh, PA 15222",
+    "subtotal": "191.50",
+    "tax": null,
+    "freight": null,
+    "total": "191.50",
+    "currency": "USD"
+  },
+  "expected_header_flags": [],
+  "lines": [
+    {
+      "line_no": 1,
+      "customer_part_number": "MRO-LUB-11OZ",
+      "description": "Industrial Penetrating Lubricant 11 oz",
+      "qty": "2.5",
+      "raw_qty": "30",
+      "uom": "CS",
+      "unit_price": "6.00",
+      "line_total": "180.00",
+      "expected_sku": "MRO-LUB-11OZ",
+      "expected_flags": [
+        "UOM_FRACTIONAL"
+      ]
+    },
+    {
+      "line_no": 2,
+      "customer_part_number": "MRO-ZIP-8-BLK",
+      "description": "Black Nylon Cable Zip Ties 8in",
+      "qty": "2",
+      "raw_qty": "2",
+      "uom": "M",
+      "unit_price": "5.75",
+      "line_total": "11.50",
+      "expected_sku": "MRO-ZIP-8-BLK",
+      "expected_flags": [
+        "UOM_AMBIGUOUS"
+      ]
+    }
+  ]
+}

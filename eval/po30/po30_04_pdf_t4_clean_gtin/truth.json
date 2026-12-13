@@ -1,0 +1,58 @@
+{
+  "po_id": "po30_04_pdf_t4_clean_gtin",
+  "filename": "po.pdf",
+  "kind": "digital_pdf",
+  "reference_date": "2026-12-12",
+  "demo_locale_override": "USE_DEMO",
+  "header": {
+    "po_number": "PO-30-0004",
+    "order_date": "2026-12-12",
+    "requested_ship_date": "2026-12-29",
+    "customer_name": "Frontier Tool & Safety",
+    "ship_to": "820 Factory Ln, Detroit, MI 48207",
+    "subtotal": "245.50",
+    "tax": null,
+    "freight": "15.00",
+    "total": "260.50",
+    "currency": "USD"
+  },
+  "expected_header_flags": [],
+  "lines": [
+    {
+      "line_no": 1,
+      "customer_part_number": "810045500010",
+      "description": "Stainless Hex Head Bolt 1/4-20 x 1in",
+      "qty": "3",
+      "raw_qty": "3",
+      "uom": "BX",
+      "unit_price": "18.50",
+      "line_total": "55.50",
+      "expected_sku": "MRO-BLT-1420-1",
+      "expected_flags": []
+    },
+    {
+      "line_no": 2,
+      "customer_part_number": "810045500027",
+      "description": "Stainless Hex Head Bolt 3/8-16 x 2in",
+      "qty": "2",
+      "raw_qty": "2",
+      "uom": "BX",
+      "unit_price": "29.00",
+      "line_total": "58.00",
+      "expected_sku": "MRO-BLT-3816-2",
+      "expected_flags": []
+    },
+    {
+      "line_no": 3,
+      "customer_part_number": "MRO-GLS-CLR-SAF",
+      "description": "Clear Anti-Fog Safety Glasses 12/Box",
+      "qty": "4",
+      "raw_qty": "4",
+      "uom": "BX",
+      "unit_price": "33.00",
+      "line_total": "132.00",
+      "expected_sku": "MRO-GLS-CLR-SAF",
+      "expected_flags": []
+    }
+  ]
+}

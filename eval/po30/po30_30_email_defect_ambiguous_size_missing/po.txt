@@ -1,0 +1,18 @@
+Subject: Purchase Order PO-30-0030 - Northstar Maintenance
+From: Northstar Maintenance <purchasing@buyer.example.com>
+
+Hi Order Desk,
+
+PO #: PO-30-0030
+Order Date: 2026-12-12
+Requested Ship Date: 2026-12-23
+Ship To: 700 Harbor Rd, Baltimore, MD 21224
+
+Please enter the following order:
+- 2 CS blue nitrile exam gloves 4 mil
+- 3 BX MRO-EAR-ORG-200 Orange Foam Earplugs 200 Pairs/Box
+
+Best regards,
+Jordan Mills
+Purchasing Lead | Northstar Maintenance
+CONFIDENTIALITY NOTICE: This message is intended solely for the recipient.

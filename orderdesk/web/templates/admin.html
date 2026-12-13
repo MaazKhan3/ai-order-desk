@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Admin — AI Order Desk Event & Spend Dashboard{% endblock %}
+
+{% block content %}
+<header class="od-hero">
+  <div>
+    <h1>AI Order Desk — Admin Console</h1>
+    <p class="od-sub">
+      Cumulative LLM Spend: <strong>${{ spend_usd }}</strong> / Hard Cap: <strong>${{ spend_cap_usd }}</strong>
+      (Remaining: <strong>${{ remaining_usd }}</strong>)
+    </p>
+  </div>
+  <a role="button" class="secondary outline" href="/" style="width:auto;margin:0;">← Back to Demos</a>
+</header>
+
+<section class="od-pane" style="margin-bottom:1.25rem;">
+  <h3>Onboarded Prospect Demos ({{ demos | length }})</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Slug</th>
+        <th>Company</th>
+        <th>SKUs</th>
+        <th>Locale / Currency</th>
+        <th>Created</th>
+        <th>Link</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for d in demos %}
+      <tr>
+        <td><code>{{ d.slug }}</code></td>
+        <td>{{ d.company_name }}</td>
+        <td>{{ d.catalog_size }}</td>
+        <td>{{ d.locale }} / {{ d.currency }}</td>
+        <td>{{ d.created_at[:19] }}</td>
+        <td><a href="/demo/{{ d.slug }}">/demo/{{ d.slug }}</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section class="od-pane">
+  <h3>
+    <span>First-Party Sales Follow-Up Events (latest {{ events | length }})</span>
+    {% if filter_slug %}
+      <a href="/admin" style="font-size:0.82rem;">Clear filter ({{ filter_slug }})</a>
+    {% endif %}
+  </h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Time (UTC)</th>
+        <th>Demo</th>
+        <th>Event</th>
+        <th>Payload</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for ev in events %}
+      <tr>
+        <td><code>{{ ev.created_at[:19] }}</code></td>
+        <td><a href="/admin?slug={{ ev.demo_slug }}"><code>{{ ev.demo_slug }}</code></a></td>
+        <td><span class="pill pill-blue">{{ ev.event_type }}</span></td>
+        <td><code>{{ ev.payload_json }}</code></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

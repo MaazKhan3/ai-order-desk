@@ -1,0 +1,36 @@
+{
+  "po_id": "po30_20_csv_defect_price_dev",
+  "filename": "po.csv",
+  "kind": "csv",
+  "reference_date": "2026-12-12",
+  "demo_locale_override": "USE_DEMO",
+  "header": {
+    "po_number": "PO-30-0020",
+    "order_date": "2026-12-12",
+    "requested_ship_date": "2026-12-24",
+    "customer_name": "Summit Packaging Inc",
+    "ship_to": "880 Commerce Blvd, Dallas, TX 75247",
+    "subtotal": "110.00",
+    "tax": null,
+    "freight": null,
+    "total": "110.00",
+    "currency": "USD"
+  },
+  "expected_header_flags": [],
+  "lines": [
+    {
+      "line_no": 1,
+      "customer_part_number": "FDS-CUP-12OZ-WHT",
+      "description": "White Paper Hot Coffee Cups 12 oz",
+      "qty": "2",
+      "raw_qty": "2",
+      "uom": "CS",
+      "unit_price": "55.00",
+      "line_total": "110.00",
+      "expected_sku": "FDS-CUP-12OZ-WHT",
+      "expected_flags": [
+        "PRICE_DEVIATION"
+      ]
+    }
+  ]
+}

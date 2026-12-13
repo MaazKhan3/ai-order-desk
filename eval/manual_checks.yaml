@@ -1,0 +1,12 @@
+criterion_7_qbo_sandbox_import:
+  status: PENDING_P6
+  notes: Run 3 QBO CSV exports in free Intuit Developer sandbox in P6/P7
+criterion_7_xero_demo_import:
+  status: PENDING_P6
+  notes: Run 3 Xero CSV exports in free Xero demo company in P6/P7
+criterion_8_first_time_viewers:
+  status: PENDING_P7
+  notes: Verify 3 first-time viewers reach matched order <= 60s without instructions
+criterion_10_onboard_reports:
+  status: PENDING_P5
+  notes: Run `orderdesk onboard` on 3 public catalogs in P5

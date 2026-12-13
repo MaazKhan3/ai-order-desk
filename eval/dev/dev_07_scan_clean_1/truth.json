@@ -1,0 +1,46 @@
+{
+  "po_id": "dev_07_scan_clean_1",
+  "filename": "po_scan.pdf",
+  "kind": "scanned_pdf",
+  "reference_date": "2026-12-12",
+  "demo_locale_override": "USE_DEMO",
+  "header": {
+    "po_number": "PO-2026-1007",
+    "order_date": "2026-12-10",
+    "requested_ship_date": "2026-12-19",
+    "customer_name": "Harborview Catering Co",
+    "ship_to": "905 Pier Ave, Seattle, WA 98101",
+    "subtotal": "231.00",
+    "tax": null,
+    "freight": null,
+    "total": "231.00",
+    "currency": "USD"
+  },
+  "expected_header_flags": [],
+  "lines": [
+    {
+      "line_no": 1,
+      "customer_part_number": "HVC-4410",
+      "description": "White Paper Hot Coffee Cups 12 oz",
+      "qty": "2",
+      "raw_qty": "2",
+      "uom": "CS",
+      "unit_price": "74.00",
+      "line_total": "148.00",
+      "expected_sku": "FDS-CUP-12OZ-WHT",
+      "expected_flags": []
+    },
+    {
+      "line_no": 2,
+      "customer_part_number": "HVC-4412",
+      "description": "Black Dome Hot Cup Lids 12-16 oz",
+      "qty": "2",
+      "raw_qty": "2",
+      "uom": "CS",
+      "unit_price": "41.50",
+      "line_total": "83.00",
+      "expected_sku": "FDS-LID-1216-BLK",
+      "expected_flags": []
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+Subject: Purchase Order PO-UK-2018 - Thames Logistics Ltd
+From: Thames Logistics Ltd <purchasing@buyer.example.com>
+
+Hi Order Desk,
+
+PO #: PO-UK-2018
+Order Date: 15/12/2026
+Requested Ship Date: 22/12/2026
+Ship To: 14 Docklands Road, London, E14 5AB
+
+Please enter the following order:
+- 3 CS PKG-TAPE-2-CLR Clear Acrylic Carton Sealing Tape 2in
+- 2 CS JAN-TWL-WHT-MF White Multifold Paper Hand Towels
+
+Best regards,
+Jordan Mills
+Purchasing Lead | Thames Logistics Ltd
+CONFIDENTIALITY NOTICE: This message is intended solely for the recipient.

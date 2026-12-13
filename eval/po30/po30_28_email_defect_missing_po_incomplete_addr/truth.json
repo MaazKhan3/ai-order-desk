@@ -1,0 +1,37 @@
+{
+  "po_id": "po30_28_email_defect_missing_po_incomplete_addr",
+  "filename": "po.txt",
+  "kind": "email",
+  "reference_date": "2026-12-12",
+  "demo_locale_override": "USE_DEMO",
+  "header": {
+    "po_number": null,
+    "order_date": "2026-12-12",
+    "requested_ship_date": "2026-12-21",
+    "customer_name": "QuickStop Market",
+    "ship_to": "Warehouse Back Dock",
+    "subtotal": null,
+    "tax": null,
+    "freight": null,
+    "total": null,
+    "currency": "USD"
+  },
+  "expected_header_flags": [
+    "MISSING_PO_NUMBER",
+    "INCOMPLETE_SHIP_TO"
+  ],
+  "lines": [
+    {
+      "line_no": 1,
+      "customer_part_number": "JAN-TWL-KRF-RL",
+      "description": "Brown Kraft Hardwound Roll Paper Towels",
+      "qty": "3",
+      "raw_qty": "3",
+      "uom": "CS",
+      "unit_price": null,
+      "line_total": null,
+      "expected_sku": "JAN-TWL-KRF-RL",
+      "expected_flags": []
+    }
+  ]
+}

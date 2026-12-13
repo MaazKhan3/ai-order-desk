@@ -1,0 +1,82 @@
+# Editable UoM alias table (PLAN.md §4d)
+aliases:
+  EA: EA
+  EACH: EA
+  PC: EA
+  PCS: EA
+  PIECE: EA
+  PIECES: EA
+  UNIT: EA
+  UNITS: EA
+
+  CS: CS
+  CASE: CS
+  CASES: CS
+  CTN: CS
+  CARTON: CS
+  CARTONS: CS
+
+  BX: BX
+  BOX: BX
+  BOXES: BX
+
+  PK: PK
+  PACK: PK
+  PACKS: PK
+  PKG: PK
+  PACKAGE: PK
+  PACKAGES: PK
+
+  RL: RL
+  ROLL: RL
+  ROLLS: RL
+
+  DZ: DZ
+  DOZ: DZ
+  DOZEN: DZ
+
+  BG: BG
+  BAG: BG
+  BAGS: BG
+
+  PR: PR
+  PAIR: PR
+  PAIRS: PR
+
+  GAL: GAL
+  GALLON: GAL
+  GALLONS: GAL
+
+  FT: FT
+  FEET: FT
+  FOOT: FT
+
+  PL: PL
+  PLT: PL
+  PALLET: PL
+  PALLETS: PL
+
+  BDL: BDL
+  BUNDLE: BDL
+  BUNDLES: BDL
+
+  TU: TU
+  TUBE: TU
+  TUBES: TU
+
+  BT: BT
+  BTL: BT
+  BOTTLE: BT
+  BOTTLES: BT
+
+  DR: DR
+  DRUM: DR
+  DRUMS: DR
+
+  PAIL: PAIL
+  PAILS: PAIL
+
+# Units that are ALWAYS flagged UOM_AMBIGUOUS unless explicitly listed in SKU sellable_uoms
+ambiguous:
+  - M   # thousand vs metre
+  - C   # 100 vs case

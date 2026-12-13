@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}{{ demo.company_name }} — Your PO → Your Order (2-Minute Demo){% endblock %}
+
+{% block content %}
+<header class="od-hero">
+  <div class="od-brand">
+    {% if demo.logo_url %}
+    <img class="od-logo" src="{{ demo.logo_url }}" alt="{{ demo.company_name }} logo" onerror="this.style.display='none'">
+    {% endif %}
+    <div>
+      <h1>{{ demo.company_name }} — AI Order Desk</h1>
+      <p class="od-sub">
+        <strong>{{ demo.catalog_size }} SKUs</strong> pre-loaded from your catalog ·
+        Locale: <strong>{{ demo.locale }}</strong> ·
+        Zero silent errors (deterministic math, UoM &amp; SKU guardrails)
+      </p>
+    </div>
+  </div>
+  <div class="od-privacy-banner" data-testid="privacy-notice">
+    🔒 <strong>Data hygiene:</strong> All uploaded POs, page images, and extracted rows auto-delete within <strong>{{ ttl_hours }} hours</strong>.
+  </div>
+</header>
+
+<section class="od-intake-card" x-data="{ tab: 'file', dragOver: false }">
+  {% if samples %}
+  <div class="od-samples-row">
+    <span style="font-weight:700;font-size:0.9rem;">⚡ Instant 1-Click Samples:</span>
+    {% for s in samples %}
+    <button
+      type="button"
+      class="secondary outline"
+      data-testid="sample-btn-{{ s.id }}"
+      hx-post="/demo/{{ demo.slug }}/sample/{{ s.id }}"
+      hx-target="#review-stage"
+      hx-swap="innerHTML"
+      hx-indicator="#processing-indicator"
+    >
+      Try {{ s.label }}
+    </button>
+    {% endfor %}
+    <span id="processing-indicator" class="htmx-indicator" style="font-size:0.86rem;color:#1d4ed8;font-weight:600;">
+      <span class="od-spinner"></span> Reading PO → Matching SKUs → Checking guardrails…
+    </span>
+  </div>
+  {% endif %}
+
+  <div class="od-tabs">
+    <button type="button" :class="tab === 'file' ? '' : 'secondary outline'" @click="tab = 'file'">Upload PO File (PDF / Scan / Excel / CSV / EML)</button>
+    <button type="button" :class="tab === 'email' ? '' : 'secondary outline'" @click="tab = 'email'">Paste Email Order Text</button>
+  </div>
+
+  <form
+    x-show="tab === 'file'"
+    hx-post="/demo/{{ demo.slug }}/process-ui"
+    hx-target="#review-stage"
+    hx-swap="innerHTML"
+    hx-encoding="multipart/form-data"
+    hx-indicator="#processing-indicator"
+  >
+    <div
+      class="od-dropzone"
+      :class="{ 'drag-over': dragOver }"
+      @dragover.prevent="dragOver = true"
+      @dragleave.prevent="dragOver = false"
+      @drop.prevent="dragOver = false; $refs.fileInput.files = $event.dataTransfer.files; $refs.submitFileBtn.click()"
+    >
+      <p style="margin:0 0 0.5rem;"><strong>Drag &amp; drop any real customer PO here</strong> (digital PDF, scanned PDF/JPG/PNG, XLSX, CSV, or .eml)</p>
+      <p style="margin:0 0 0.75rem;font-size:0.8rem;color:#64748b;">Max 10 MB · 10 pages · Auto-deleted within {{ ttl_hours }} hours</p>
+      <input x-ref="fileInput" type="file" name="file" accept=".pdf,.png,.jpg,.jpeg,.xlsx,.csv,.eml,.txt" required style="max-width:360px;margin:0 auto 0.5rem;">
+      <div>
+        <button x-ref="submitFileBtn" type="submit" style="width:auto;padding:0.5rem 1.25rem;margin:0;">Process Purchase Order</button>
+      </div>
+    </div>
+  </form>
+
+  <form
+    x-show="tab === 'email'"
+    x-cloak
+    hx-post="/demo/{{ demo.slug }}/process-ui"
+    hx-target="#review-stage"
+    hx-swap="innerHTML"
+    hx-indicator="#processing-indicator"
+  >
+    <textarea
+      name="raw_text"
+      rows="6"
+      placeholder="Paste a customer order email here, e.g.:&#10;PO #: PO-2026-5001&#10;Order Date: 2026-12-12&#10;Ship To: 420 Industrial Pkwy, Columbus, OH 43228&#10;- 2 cs blue nitrile exam gloves large 4 mil&#10;- 10 rl clear hand stretch wrap 18in 80 gauge"
+      required
+    ></textarea>
+    <button type="submit" data-testid="submit-email-btn" style="width:auto;padding:0.5rem 1.25rem;margin:0;">Parse Email Order</button>
+  </form>
+</section>
+
+<section id="review-stage" data-testid="review-stage">
+  <article style="text-align:center;color:#64748b;padding:2rem;">
+    <p style="margin:0;font-size:1rem;">👆 Click any <strong>1-Click Sample PO</strong> above or drop your own PO file to see a live side-by-side SKU match in under 30 seconds.</p>
+  </article>
+</section>
+
+{% include "partials/roi_calculator.html" %}
+{% endblock %}

@@ -1,0 +1,23 @@
+Subject: Purchase Order PO-2026-1015 - Bayshore Warehouse
+From: Bayshore Warehouse <purchasing@buyer.example.com>
+
+Hi Order Desk,
+
+PO #: PO-2026-1015
+Order Date: 2026-12-12
+Requested Ship Date: 2026-12-19
+Ship To: 780 Port Ave, Tampa, FL 33605
+
+Please enter the following order:
+- 2 CS blue nitrile exam gloves large 4 mil
+- 10 RL clear hand stretch wrap film 18in 80 gauge
+
+Best regards,
+Jordan Mills
+Purchasing Lead | Bayshore Warehouse
+CONFIDENTIALITY NOTICE: This message is intended solely for the recipient.
+
+On Mon, Dec 7, 2026 at 10:15 AM Sales Desk <orders@vendor.example.com> wrote:
+> Hi Jordan,
+> Just checking if you need a restock of 50 CS black nitrile gloves or anything else?
+> Old PO #: PO-OLD-9999

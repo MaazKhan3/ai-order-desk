@@ -1,0 +1,36 @@
+{
+  "po_id": "po30_15_scan_defect_math",
+  "filename": "po_scan.pdf",
+  "kind": "scanned_pdf",
+  "reference_date": "2026-12-12",
+  "demo_locale_override": "USE_DEMO",
+  "header": {
+    "po_number": "PO-30-0015",
+    "order_date": "2026-12-12",
+    "requested_ship_date": "2026-12-25",
+    "customer_name": "Canyon Supply Co",
+    "ship_to": "400 Mesa Blvd, Tucson, AZ 85701",
+    "subtotal": "130.00",
+    "tax": null,
+    "freight": null,
+    "total": "130.00",
+    "currency": "USD"
+  },
+  "expected_header_flags": [],
+  "lines": [
+    {
+      "line_no": 1,
+      "customer_part_number": "MRO-EAR-ORG-200",
+      "description": "Orange Foam Earplugs 200 Pairs/Box",
+      "qty": "5",
+      "raw_qty": "5",
+      "uom": "BX",
+      "unit_price": "24.00",
+      "line_total": "130.00",
+      "expected_sku": "MRO-EAR-ORG-200",
+      "expected_flags": [
+        "MATH_MISMATCH"
+      ]
+    }
+  ]
+}

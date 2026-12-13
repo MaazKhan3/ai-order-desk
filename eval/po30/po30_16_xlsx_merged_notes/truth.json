@@ -1,0 +1,58 @@
+{
+  "po_id": "po30_16_xlsx_merged_notes",
+  "filename": "po.xlsx",
+  "kind": "xlsx",
+  "reference_date": "2026-12-12",
+  "demo_locale_override": "USE_DEMO",
+  "header": {
+    "po_number": "PO-30-0016",
+    "order_date": "2026-12-12",
+    "requested_ship_date": "2026-12-20",
+    "customer_name": "Midwest Logistics LLC",
+    "ship_to": "420 Industrial Pkwy, Columbus, OH 43228",
+    "subtotal": "194.25",
+    "tax": null,
+    "freight": null,
+    "total": "194.25",
+    "currency": "USD"
+  },
+  "expected_header_flags": [],
+  "lines": [
+    {
+      "line_no": 1,
+      "customer_part_number": "MWL-9003",
+      "description": "Clear Acrylic Carton Tape 2in",
+      "qty": "2",
+      "raw_qty": "2",
+      "uom": "CS",
+      "unit_price": "52.00",
+      "line_total": "104.00",
+      "expected_sku": "PKG-TAPE-2-CLR",
+      "expected_flags": []
+    },
+    {
+      "line_no": 2,
+      "customer_part_number": "PKG-WRP-18-63",
+      "description": "Black Opaque Hand Stretch Wrap 18in 63ga",
+      "qty": "3",
+      "raw_qty": "3",
+      "uom": "RL",
+      "unit_price": "17.25",
+      "line_total": "51.75",
+      "expected_sku": "PKG-WRP-18-63",
+      "expected_flags": []
+    },
+    {
+      "line_no": 3,
+      "customer_part_number": "JAN-LIN-55-BLK",
+      "description": "Black Trash Can Liner 55 Gallon",
+      "qty": "1",
+      "raw_qty": "1",
+      "uom": "CS",
+      "unit_price": "38.50",
+      "line_total": "38.50",
+      "expected_sku": "JAN-LIN-55-BLK",
+      "expected_flags": []
+    }
+  ]
+}

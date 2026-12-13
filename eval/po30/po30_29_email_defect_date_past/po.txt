@@ -1,0 +1,17 @@
+Subject: Purchase Order PO-30-0029 - Valley Packaging
+From: Valley Packaging <purchasing@buyer.example.com>
+
+Hi Order Desk,
+
+PO #: PO-30-0029
+Order Date: 2026-12-12
+Requested Ship Date: 2026-10-15
+Ship To: 900 Valley Way, Phoenix, AZ 85004
+
+Please enter the following order:
+- 6 BDL PKG-BOX-121212 Corrugated Kraft Shipping Box 12x12x12
+
+Best regards,
+Jordan Mills
+Purchasing Lead | Valley Packaging
+CONFIDENTIALITY NOTICE: This message is intended solely for the recipient.

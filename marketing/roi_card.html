@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1200, initial-scale=1.0" />
+  <title>Done-For-You AI Order Desk — Executive B2B ROI Card</title>
+  <style>
+    @page {
+      size: 1200px 1500px;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 1200px;
+      height: 1500px;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .sheet {
+      width: 1200px;
+      height: 1500px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    /* TOP EXECUTIVE HERO */
+    .hero {
+      background: linear-gradient(135deg, #0b1220 0%, #16233a 65%, #0f2937 100%);
+      color: #f8fafc;
+      padding: 30px 48px 26px;
+      position: relative;
+      border-bottom: 5px solid #10b981;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #6ee7b7;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .badge-right {
+      font-size: 13px;
+      font-weight: 600;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 6px 14px;
+      border-radius: 8px;
+    }
+
+    .hero h1 {
+      font-size: 38px;
+      font-weight: 800;
+      line-height: 1.13;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .hero h1 span.accent {
+      color: #34d399;
+    }
+
+    .hero-sub {
+      font-size: 17px;
+      line-height: 1.4;
+      color: #cbd5e1;
+      max-width: 1040px;
+    }
+
+    .hero-sub strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* MAIN CONTENT BODY */
+    .body-wrap {
+      padding: 20px 48px 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    /* 4 KPI STRIP */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .kpi-card {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 13px 16px;
+      text-align: left;
+    }
+
+    .kpi-card.highlight {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+    }
+
+    .kpi-val {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-card.highlight .kpi-val {
+      color: #047857;
+    }
+
+    .kpi-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .kpi-note {
+      font-size: 12.5px;
+      color: #64748b;
+      margin-top: 3px;
+    }
+
+    /* BEFORE VS AFTER COMPARISON */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .panel {
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 2px solid;
+    }
+
+    .panel-before {
+      border-color: #fecaca;
+      background: #fffafa;
+    }
+
+    .panel-after {
+      border-color: #6ee7b7;
+      background: #f6fefb;
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.08);
+    }
+
+    .panel-head {
+      padding: 14px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .panel-before .panel-head {
+      background: #991b1b;
+      color: #ffffff;
+    }
+
+    .panel-after .panel-head {
+      background: #065f46;
+      color: #ffffff;
+    }
+
+    .panel-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .panel-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .panel-list {
+      padding: 16px 22px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      flex: 1;
+    }
+
+    .row-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+    }
+
+    .icon-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .panel-before .icon-circle {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1.5px solid #fca5a5;
+    }
+
+    .panel-after .icon-circle {
+      background: #d1fae5;
+      color: #047857;
+      border: 1.5px solid #6ee7b7;
+    }
+
+    .row-text h3 {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 2px;
+      line-height: 1.24;
+    }
+
+    .row-text p {
+      font-size: 13.5px;
+      line-height: 1.38;
+      color: #334155;
+    }
+
+    .panel-before .row-text strong {
+      color: #991b1b;
+    }
+
+    .panel-after .row-text strong {
+      color: #065f46;
+    }
+
+    /* FINANCIAL BOTTOM LINE BOX */
+    .math-box {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 14px;
+      padding: 18px 24px;
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .math-left h2 {
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .math-left h2 span {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #94a3b8;
+    }
+
+    .math-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .math-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14.5px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #1e293b;
+      color: #cbd5e1;
+    }
+
+    .math-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .math-row .num {
+      font-weight: 700;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .math-row .num.neg {
+      color: #fda4af;
+    }
+
+    .math-right {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1.5px solid rgba(52, 211, 153, 0.45);
+      border-radius: 12px;
+      padding: 18px 22px;
+      text-align: center;
+    }
+
+    .math-right .gain-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #6ee7b7;
+    }
+
+    .math-right .gain-big {
+      font-size: 40px;
+      font-weight: 900;
+      color: #34d399;
+      line-height: 1.15;
+      margin: 4px 0;
+      letter-spacing: -0.02em;
+    }
+
+    .math-right .gain-sub {
+      font-size: 13.5px;
+      color: #e2e8f0;
+      line-height: 1.38;
+    }
+
+    /* 2-STEP RISK-FREE LAUNCH STRIP */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .step-card {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px 18px;
+      background: #f8fafc;
+      display: flex;
+      gap: 13px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-card.step-two .step-num {
+      background: #047857;
+    }
+
+    .step-card h4 {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .step-card p {
+      font-size: 13.5px;
+      line-height: 1.4;
+      color: #334155;
+    }
+
+    /* TRUST & VERIFICATION FOOTER */
+    .footer {
+      background: #f8fafc;
+      border-top: 2px solid #e2e8f0;
+      padding: 14px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .trust-pills {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 8px;
+    }
+
+    .trust-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #1e293b;
+      background: #e2e8f0;
+      padding: 5px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .trust-pill.verified {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .footer-cta {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .footer-cta .cta-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .footer-cta .cta-sub {
+      font-size: 12px;
+      color: #475569;
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet" id="roi-card">
+    <!-- TOP HEADER -->
+    <header class="hero">
+      <div class="hero-top">
+        <span class="eyebrow">Done-For-You AI Order Desk · US &amp; UK Wholesale Distributors</span>
+        <span class="badge-right">Executive 1-Page ROI Brief · Forward to Owner / GM</span>
+      </div>
+      <h1>Stop Paying <span class="accent">$1,650+/mo</span> for CSRs to Re-Key Customer POs.</h1>
+      <p class="hero-sub">
+        Turn emailed PDFs, scans, Excel sheets, and free-text orders into <strong>validated, SKU-matched ERP import files in under 20 seconds</strong> — with <strong>deterministic zero-silent-error guardrails</strong> and <strong>zero ERP logins required</strong>.
+      </p>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="body-wrap">
+      <!-- 4 EXECUTIVE KPIS -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-val">55 hrs/mo</div>
+          <div class="kpi-label">CSR Time Reclaimed</div>
+          <div class="kpi-note">300 POs/mo × 11 min manual entry</div>
+        </div>
+        <div class="kpi-card highlight">
+          <div class="kpi-val">&lt; 20 sec</div>
+          <div class="kpi-label">Order Turnaround</div>
+          <div class="kpi-note">vs. 8–15 min manual re-keying</div>
+        </div>
+        <div class="kpi-card highlight">
+          <div class="kpi-val">0 Silent</div>
+          <div class="kpi-label">Unflagged Errors</div>
+          <div class="kpi-note">100% defect recall in code guardrails</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">3.3× ROI</div>
+          <div class="kpi-label">Labor vs. Flat Fee</div>
+          <div class="kpi-note">$1,650 labor replaced vs. $499/mo</div>
+        </div>
+      </section>
+
+      <!-- BEFORE VS AFTER -->
+      <section class="compare-grid">
+        <!-- LEFT: MANUAL -->
+        <div class="panel panel-before">
+          <div class="panel-head">
+            <span class="panel-title">BEFORE: Manual Order Entry</span>
+            <span class="panel-tag">Status Quo</span>
+          </div>
+          <div class="panel-list">
+            <div class="row-item">
+              <div class="icon-circle">✕</div>
+              <div class="row-text">
+                <h3>Messy Emailed PDFs, Excel &amp; Free-Text POs</h3>
+                <p>Orders arrive in dozens of buyer layouts — scanned PDFs, spreadsheets, and shorthand emails (<em>"2 cs blue nitrile L"</em>) with buyer-specific part numbers.</p>
+              </div>
+            </div>
+            <div class="row-item">
+              <div class="icon-circle">✕</div>
+              <div class="row-text">
+                <h3>11 Minutes per Order of Copy-Paste</h3>
+                <p>Skilled CSRs burn <strong>~55 hours/month</strong> translating buyer descriptions into your internal SKUs, checking pack sizes, and re-typing ship-to lines.</p>
+              </div>
+            </div>
+            <div class="row-item">
+              <div class="icon-circle">✕</div>
+              <div class="row-text">
+                <h3>~$1,650 / mo in Wasted CSR Payroll</h3>
+                <p>At $30/hr loaded wage (<strong>$8–$15+ per order</strong> industry benchmark), you pay inside-sales talent to do repetitive data entry instead of quoting and upselling.</p>
+              </div>
+            </div>
+            <div class="row-item">
+              <div class="icon-circle">✕</div>
+              <div class="row-text">
+                <h3>1%–3% Typo &amp; Wrong-SKU Error Rate</h3>
+                <p>One transposed digit, missed UoM conversion (EA vs. CS), or wrong line total leads to wrong shipments, credit memos, and <strong>$50+ per rework</strong>.</p>
+              </div>
+            </div>
+            <div class="row-item">
+              <div class="icon-circle">✕</div>
+              <div class="row-text">
+                <h3>Self-Serve Parsers Stall Without IT Staff</h3>
+                <p>DIY tools ($79–$249/mo) force <strong>your team</strong> to build templates and maintain customer part-number cross-references — so trials die in week two.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: AI ORDER DESK -->
+        <div class="panel panel-after">
+          <div class="panel-head">
+            <span class="panel-title">AFTER: Done-For-You AI Order Desk</span>
+            <span class="panel-tag">Managed Service</span>
+          </div>
+          <div class="panel-list">
+            <div class="row-item">
+              <div class="icon-circle">✓</div>
+              <div class="row-text">
+                <h3>&lt; 20 Seconds per Order — Any Format</h3>
+                <p>Reads digital PDFs, scanned faxes, XLSX/CSV, and email bodies automatically. Matches customer part numbers against <strong>your exact catalog &amp; cross-reference</strong>.</p>
+              </div>
+            </div>
+            <div class="row-item">
+              <div class="icon-circle">✓</div>
+              <div class="row-text">
+                <h3>0 Silent Errors via Deterministic Code Guardrails</h3>
+                <p>Python code — <strong>never AI guesswork</strong> — checks exact math (<code>qty × price == total</code>), UoM conversions, dates, and SKU attributes. Any anomaly turns <strong>RED</strong> with Top-3 suggestions and locks export until approved.</p>
+              </div>
+            </div>
+            <div class="row-item">
+              <div class="icon-circle">✓</div>
+              <div class="row-text">
+                <h3>$499 / mo Flat — No Annual Contract</h3>
+                <p>Up to 600 POs/mo (Growth: $799/mo up to 1,500 POs). <strong>Month-to-month</strong>, below enterprise rivals ($599–$1,199/mo), with rule &amp; SKU updates in 1 business day.</p>
+              </div>
+            </div>
+            <div class="row-item">
+              <div class="icon-circle">✓</div>
+              <div class="row-text">
+                <h3>Zero ERP Logins Required on Day 1</h3>
+                <p>Simply forward <code>orders@</code> to your private alias. Download clean, pre-validated <strong>QuickBooks Online CSV, Xero CSV, or Generic XLSX</strong> — your CSR clicks import.</p>
+              </div>
+            </div>
+            <div class="row-item">
+              <div class="icon-circle">✓</div>
+              <div class="row-text">
+                <h3>$990 30-Day Pilot — Refunded If &lt; 95% Accuracy</h3>
+                <p>We build your cross-reference from 90 days of order history and run 30 days in draft-only shadow mode. <strong>Below 95% line accuracy? Full refund, zero risk.</strong></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXECUTIVE MONTHLY MATH -->
+      <section class="math-box">
+        <div class="math-left">
+          <h2>Monthly Bottom-Line Impact <span>(Benchmark: 300 Emailed POs / Month)</span></h2>
+          <div class="math-rows">
+            <div class="math-row">
+              <span>Direct CSR Labor Replaced (300 POs × 11 min = 55 hrs @ $30/hr)</span>
+              <span class="num">$1,650 / mo</span>
+            </div>
+            <div class="math-row">
+              <span>Avoided Typo &amp; Wrong-SKU Rework (2% error rate × $50 avg. cost)</span>
+              <span class="num">+$300 / mo</span>
+            </div>
+            <div class="math-row">
+              <span>Done-For-You AI Order Desk Flat Retainer (up to 600 POs/mo)</span>
+              <span class="num neg">−$499 / mo</span>
+            </div>
+          </div>
+        </div>
+        <div class="math-right">
+          <div class="gain-label">Estimated Net Monthly Gain</div>
+          <div class="gain-big">+$1,451 / mo</div>
+          <div class="gain-sub"><strong>$17,412 / yr</strong> net impact · <strong>~21-day payback</strong> on the $990 pilot<br />(Zero software to configure · Cancel any month)</div>
+        </div>
+      </section>
+
+      <!-- 2-STEP RISK-FREE START -->
+      <section class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <div>
+            <h4>Free 20-PO Accuracy Test ($0 · 48 Hours)</h4>
+            <p>Email 20 recent customer POs + your item master export. Within 48 hours, receive a line-by-line accuracy report matched to your exact SKUs — before spending a dollar.</p>
+          </div>
+        </div>
+        <div class="step-card step-two">
+          <div class="step-num">02</div>
+          <div>
+            <h4>30-Day Live Shadow Pilot ($990 · Refund Guarantee)</h4>
+            <p>We map 90 days of customer part numbers, set up your forwarding alias &amp; ERP import templates, and run draft-only shadow mode. Refunded in full if line accuracy &lt; 95%.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="trust-pills">
+        <span class="trust-pill verified">✓ 100% Line Acc · 0 False Greens</span>
+        <span class="trust-pill">Mutual NDA &amp; 1-Page DPA</span>
+        <span class="trust-pill">Auto-Delete (24h / 30d)</span>
+        <span class="trust-pill">No ERP Logins Needed</span>
+      </div>
+      <div class="footer-cta">
+        <div class="cta-title">Ready to test on your own POs?</div>
+        <div class="cta-sub">Reply "TEST" or click the button on your live demo page.</div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

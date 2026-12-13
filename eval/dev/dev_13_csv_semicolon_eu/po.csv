@@ -1,0 +1,13 @@
+PO Number;PO-2026-1013;;;;
+Order Date;2026-12-12;;;;
+Requested Ship Date;2026-12-27;;;;
+Customer;EuroPack Imports;;;;
+Ship To;14 Wharf Rd, Boston, MA 02110;;;;
+
+Part #;Description;Qty;UoM;Unit Price;Line Total
+PKG-WRP-20-80;Clear Machine Stretch Wrap 20in 80ga;2;RL;€54,00;€108,00
+JAN-TWL-KRF-RL;Brown Kraft Hardwound Paper Towels 8in;1;CS;€44,50;€44,50
+MRO-ZIP-14-WHT;White Nylon Cable Zip Ties 14in;2;BG;€11,25;€22,50
+
+;;;;Subtotal;€175,00
+;;;;Total;€175,00
