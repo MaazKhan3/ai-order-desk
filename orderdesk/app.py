@@ -296,6 +296,52 @@ class ClientEventRequest(BaseModel):
     payload: dict[str, Any] = {}
 
 
+def _seed_starter_demos_if_empty(db: Database, cfg: Settings) -> None:
+    """Seed the 3 built-in starter demos on first boot against an empty volume."""
+    conn = db.connect()
+    try:
+        cnt = int(conn.execute("SELECT COUNT(*) AS c FROM demos").fetchone()["c"])
+    finally:
+        conn.close()
+    if cnt > 0:
+        return
+
+    import csv
+    import tempfile
+    from eval.catalogs import build_eval_catalog
+    from orderdesk.onboard.runner import onboard_prospect
+
+    all_items, _ = build_eval_catalog()
+    starters = [
+        ("Midwest Pack & PPE", "midwest-pack", "US", "USD", {"PPE", "Packaging"}),
+        ("Apex MRO & JanSan", "apex-mro", "US", "USD", {"JanSan", "MRO", "Fasteners"}),
+        ("Thames Catering Disposables", "thames-catering", "UK", "GBP", {"PPE", "Food-Service"}),
+    ]
+    with tempfile.TemporaryDirectory(prefix="orderdesk_seed_") as tmpdir:
+        tmp = Path(tmpdir)
+        for company, slug, loc, cur, cats in starters:
+            subset = [it for it in all_items if it.get("category") in cats] or all_items[:10]
+            csv_path = tmp / f"{slug}.csv"
+            with csv_path.open("w", newline="", encoding="utf-8") as f:
+                w = csv.writer(f)
+                w.writerow(["SKU", "Description", "Brand", "MPN", "GTIN", "UoM", "Pack Qty", "Price", "Category"])
+                for it in subset:
+                    w.writerow([
+                        it["sku"], it["description"], it.get("brand", ""), it.get("mpn", ""),
+                        it.get("gtin", ""), it.get("uom", "EA"), it.get("pack_qty", ""),
+                        it.get("price", ""), it.get("category", ""),
+                    ])
+            onboard_prospect(
+                db=db,
+                settings=cfg,
+                company_name=company,
+                slug=slug,
+                source=str(csv_path),
+                locale=loc,
+                currency=cur,
+            )
+
+
 def create_app(settings: Settings | None = None) -> FastAPI:
     cfg = settings or get_settings()
     db = Database(cfg.db_path)
@@ -305,6 +351,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(_app: FastAPI):
         purge_expired_uploads(db)
+        _seed_starter_demos_if_empty(db, cfg)
 
         async def _hourly_purge() -> None:
             while True:
