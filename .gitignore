@@ -28,3 +28,5 @@ eval/screenshots/
 # OS noise
 .DS_Store
 Thumbs.db
+marketing/*.mp4
+marketing/*.srt

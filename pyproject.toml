@@ -54,3 +54,9 @@ testpaths = ["tests"]
 pythonpath = ["."]
 addopts = "-q"
 asyncio_default_fixture_loop_scope = "function"
+
+[dependency-groups]
+dev = [
+    "edge-tts>=7.4.2",
+    "imageio-ffmpeg>=0.8.2",
+]

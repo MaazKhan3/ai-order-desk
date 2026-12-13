@@ -86,9 +86,9 @@ uv run orderdesk onboard --company "Heartland JanSan Supply" --slug heartland-ja
 ```
 
 **2-Minute Pre-Send Check:**
-1. Open `https://<your-railway-domain>/demo/<slug>`.
+1. Open `https://ai-order-desk-production.up.railway.app/demo/<slug>`.
 2. Click **Try Sample PDF PO** and confirm their real SKUs render cleanly and the red typo line unlocks export in 1 click.
-3. Keep `https://<your-railway-domain>/admin` open in a pinned tab — the moment you see `demo_opened`, `sample_clicked`, or `upload` for their slug, send a fast, helpful follow-up.
+3. Keep `https://ai-order-desk-production.up.railway.app/admin` open in a pinned tab — the moment you see `demo_opened`, `sample_clicked`, or `upload` for their slug, send a fast, helpful follow-up.
 
 ### Step C — Copy-Paste LinkedIn Outreach Sequence (Free LinkedIn Account Safe)
 
@@ -100,7 +100,7 @@ uv run orderdesk onboard --company "Heartland JanSan Supply" --slug heartland-ja
 > Quick question: does your inside sales team still re-key emailed PDF/Excel purchase orders into your ERP by hand?
 >
 > I built a working 2-minute sandbox pre-loaded with [Company Name]'s actual catalog so you can see how it matches buyer part numbers to your SKUs and flags typos/math errors red before export (zero logins, uploads auto-delete in 24 hrs):
-> https://your-railway-domain/demo/company-slug
+> https://ai-order-desk-production.up.railway.app/demo/company-slug
 >
 > Click "Try Sample PDF PO" or drop a real redacted PO in. Worth a 90-second look?
 
@@ -113,7 +113,7 @@ uv run orderdesk onboard --company "Heartland JanSan Supply" --slug heartland-ja
 
 **DM #3 — Day 7 Polite Close (leaves the door open without nagging):**
 > Hey [First Name] — I'll stop nudging after this. I'll leave your [Company Name] sandbox live for another week if your team wants to test a messy customer PO on it:
-> https://your-railway-domain/demo/company-slug
+> https://ai-order-desk-production.up.railway.app/demo/company-slug
 >
 > If manual PO entry becomes a headache during a busy month or when a CSR is out, just reply "TEST" here anytime and we'll run 20 real POs for free.
 
@@ -152,7 +152,7 @@ Filter every search by: **Payment Verified** · **Client Location: United States
 > Reading your post, the hard part of automating emailed POs isn't pulling text out of a PDF — it's reliably translating messy customer part numbers into your exact internal SKUs and making sure a wrong quantity, unit-of-measure mix-up, or math error never slips silently into your ERP.
 >
 > I already built a production-tested AI Order Desk specifically for wholesale distributors. You can test it live in 30 seconds (no login, uploads auto-delete in 24h):
-> - Live interactive demo: https://your-railway-domain/demo/midwest-pack
+> - Live interactive demo: https://ai-order-desk-production.up.railway.app/demo/midwest-pack
 > - 90-second walkthrough video: [paste your Loom URL]
 >
 > **How it guarantees zero silent errors:**
@@ -175,7 +175,7 @@ Filter every search by: **Payment Verified** · **Client Location: United States
 > I can get your emailed customer POs (PDF, Excel/CSV, scans, or plain email text) flowing cleanly into [QuickBooks Online / Xero] without giving any third party your accounting logins on Day 1.
 >
 > Live working demo (click "Try Sample PDF PO" or "Try Sample Excel Order Sheet" — exports validated QBO CSV and Xero Draft CSV in 1 click):
-> https://your-railway-domain/demo/midwest-pack (US/QBO) | https://your-railway-domain/demo/thames-catering (UK/Xero)
+> https://ai-order-desk-production.up.railway.app/demo/midwest-pack (US/QBO) | https://ai-order-desk-production.up.railway.app/demo/thames-catering (UK/Xero)
 > 90-second Loom walkthrough: [paste your Loom URL]
 >
 > Every line runs through deterministic math, UoM, date, and SKU-matching guardrails (`0` false greens and `100%` defect recall on our 30-PO test set), so ambiguous lines flag red for 1-click CSR approval and lock export until resolved.
