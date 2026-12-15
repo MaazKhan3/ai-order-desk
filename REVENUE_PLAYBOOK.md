@@ -1,7 +1,7 @@
 # REVENUE_PLAYBOOK.md — Zero-Burn Client #1 Acquisition & Closing Playbook
 
 **Offer:** Done-For-You AI Order Desk for Independent US & UK Wholesale Distributors (10–150 staff, 150–1,500 emailed POs/mo)
-**Pricing:** Free 20-PO Accuracy Test (`$0`) → 30-Day Live Shadow Pilot (`$990`, refunded in full if line accuracy `< 95%`) → Monthly Retainer (`$499/mo` up to 600 POs/mo; `$799/mo` up to 1,500 POs/mo — month-to-month, no annual contract)
+**Pricing:** **Proof First:** Free 20-PO Accuracy Test (`$0`) on your own real or redacted POs before paying anything → **30-Day Setup & Shadow Pilot (`$990` one-time):** includes full catalog & SKU cross-reference build, validated ERP export formatting, and ongoing rule/mapping tuning during the 30 days until live accuracy clears 95%+, with zero obligation to continue afterward → **Optional Monthly Retainer (`$499/mo` up to 600 POs/mo; `$799/mo` up to 1,500 POs/mo):** month-to-month, cancel anytime.
 **Zero-Burn Rule:** Keep Stage 2 cold-email spend (`$544.38`) frozen at `$0` until Client #1 pays the `$990` pilot via Payoneer USD ACH.
 **Verified Benchmark Proof (`eval/po30`, 2 consecutive uncached runs):** `98.95%` header accuracy · `100.00%` line accuracy · `100.00%` SKU top-1/top-3 · **`0` false greens** · **`100.00%` defect recall (`17/17`)** · `15.6s` p95 turnaround · `100%` automated QBO/Xero/XLSX export validity.
 **Companion Asset:** Attach `marketing/roi_card.png` (LinkedIn DMs) or `marketing/roi_card.pdf` (email / Upwork / GM forward).
@@ -164,7 +164,7 @@ Filter every search by: **Payment Verified** · **Client Location: United States
 > **Zero-risk way to start:**
 > Send me 20 recent customer POs + your item master export right here on Upwork (happy to sign an NDA first). Within 48 hours I'll send back a line-by-line accuracy report matched to your exact SKUs at **$0 cost** before you commit to a milestone.
 >
-> If accuracy beats 95%, we can run a 30-day live shadow pilot for **$990** (refunded if line-level accuracy falls below 95%) followed by optional ongoing maintenance at **$499/mo** flat, month-to-month.
+> If you love the results, we run a **30-Day Setup & Shadow Pilot for $990 one-time** — which includes full catalog & SKU cross-reference build, validated ERP export formatting, and ongoing rule/mapping tuning during the 30 days until live accuracy clears 95%+, with zero obligation to continue afterward — followed by an optional month-to-month retainer (**$499/mo** up to 600 POs/mo, cancel anytime).
 >
 > Want to run the free 20-PO accuracy test first?
 
@@ -189,14 +189,14 @@ Filter every search by: **Payment Verified** · **Client Location: United States
 ### Top 5 Buyer Objections & Crisp Answers
 
 #### 1. Data Security & Privacy — *"How do we know our customer POs and pricing stay safe?"*
-- **Zero ERP credentials in Phase 1:** We never ask for your ERP admin password or database access. You simply forward `orders@` to a dedicated alias, and we return validated draft import files that your own CSR clicks to import.
+- **Zero ERP credentials in Phase 1:** We never ask for your ERP admin password or database access. In Phase 1, your CSR simply drags and drops customer POs (PDF, scan, Excel/CSV, `.eml`) or pastes email text into your private web upload workspace and downloads validated draft import files to import into your ERP. *(Optional automated inbound email ingestion can be added in Phase 2 once your team trusts the workflow.)*
 - **Short retention & clean legal paperwork:** Demo uploads auto-delete within **24 hours**; production pilot documents auto-delete after **30 days**. We sign a **1-page mutual NDA and 1-page DPA** (GDPR-friendly for UK buyers) with standard liability capped at 3 months of fees.
 - **Honest scope:** We never claim SOC 2 certification, we route real client POs strictly to zero-training paid API endpoints (never free-tier training endpoints), and we do not touch regulated medical/patient-data (HIPAA) or defense/ITAR orders.
 
 #### 2. Solo / Offshore Vendor & Timezone — *"What happens if orders arrive at 2pm Eastern and we need support?"*
 - **You never wait on a human in another timezone:** The extraction, SKU-matching, and guardrail pipeline runs autonomously **24/7** in under 20 seconds per PO. Your CSR approves any red-flagged line directly in the review screen — I am never in the real-time order loop.
 - **Next-business-day SLA for mappings & rules:** My role is building your 90-day SKU cross-reference upfront and adding new customer rules or layout adjustments within **1 business day**. *(For UK clients, 2pm–10pm PKT overlaps the entire UK business day live.)*
-- **Zero-risk proof before commitment:** Start with the free 20-PO test, then a 30-day draft-only shadow pilot (`$990`) refunded in full if line accuracy is below 95%, followed by month-to-month billing with no lock-in.
+- **Proof before commitment:** Start with the Free 20-PO Accuracy Test (`$0`) on your own real or redacted POs before paying anything. Then run a 30-day Setup & Shadow Pilot (`$990` one-time) with full catalog/XRef build and hands-on rule tuning during the 30 days until live accuracy clears 95%+, with zero obligation to continue afterward — followed by an optional month-to-month retainer (`$499/mo`, cancel anytime).
 
 #### 3. Cheaper DIY Tools — *"Why pay $499/mo when StackCube is $79/mo or ParserBee is $99/mo?"*
 - **Compare against payroll, not DIY software:** 300 emailed POs/month × 11 minutes = **~55 CSR hours/month (~`$1,650/mo` at `$30/hr` loaded)**. At `$499/mo` flat, you keep over `$1,150–$1,450/mo` in reclaimed capacity and avoided rework — a **3.3× return** — while still costing **less than managed enterprise rivals** like Logistify (`$599–$1,199/mo`) with zero annual contract.
@@ -209,7 +209,7 @@ Filter every search by: **Payment Verified** · **Client Location: United States
 #### 5. Accuracy Fear — *"One wrong part number or quantity shipped ruins a customer relationship."*
 - **Deterministic code guardrails, never AI confidence:** The AI's only job is transcribing raw text with verbatim source snippets. Pure Python code independently verifies every line's arithmetic (`qty × unit_price == line_total` within `±$0.01`), document subtotals/totals, UoM conversions, dates, and exact-vs-fuzzy SKU rules.
 - **Hard-locked exports + shadow mode:** Near-miss part numbers (like `PKG-TAPE-4-KRF` vs `3-KRF`), size conflicts (`L` vs `XL`), and vague phrases (`"the usual"`) **never** turn green — they flag red and physically disable export until a CSR clicks to confirm. On our frozen 30-PO hold-out test set, it achieved **`0` false greens and `100%` defect recall (`17/17`)**.
-- **Contractual safety net:** Your first 30 days run in draft-only shadow mode, and the `$990` pilot is **100% refunded** if line-level accuracy is below `95%`.
+- **Hands-on 30-day shadow tuning:** You see live accuracy on 20 of your own POs at `$0` before paying anything. Your first 30 days (`$990` one-time) run in draft-only shadow mode while we tune every SKU mapping and customer rule until live accuracy clears `95%+`, with zero obligation to continue afterward.
 
 ---
 
@@ -224,9 +224,9 @@ Send this immediately after the prospect approves the 48-hour Free 20-PO Accurac
 > Excited to get [Company Name]'s Order Desk running in shadow mode!
 >
 > **Summary of terms:**
-> - **Scope:** Dedicated forwarding alias, customer-part-number → SKU cross-reference built from 90 days of order history, customer-specific UoM/ship-to rules, and validated ERP import templates (`[QBO CSV / Xero CSV / Generic XLSX]`).
-> - **30-Day Pilot Fee:** **$990 one-time** — **100% refunded** if line-level accuracy across the 30-day pilot is below 95%.
-> - **Optional Ongoing Retainer (Month 2+):** **$499/mo flat** (up to 600 POs/mo), month-to-month, cancel anytime with 7 days' notice.
+> - **Scope:** Private web upload workspace (drag-and-drop PDF, scan, Excel/CSV, `.eml`, or pasted email text), full catalog & customer-part-number → SKU cross-reference build from 90 days of order history, customer-specific UoM/ship-to rules, and validated ERP import templates (`[QBO CSV / Xero CSV / Generic XLSX]`).
+> - **30-Day Setup & Shadow Pilot Fee:** **$990 one-time** — includes full catalog & SKU cross-reference build, validated ERP export formatting, and ongoing rule/mapping tuning during the 30 days until live accuracy clears 95%+, with zero obligation to continue afterward.
+> - **Optional Ongoing Retainer (Month 2+):** **$499/mo flat** (up to 600 POs/mo; `$799/mo` up to 1,500 POs/mo), month-to-month, cancel anytime.
 > - **Security:** Zero ERP logins required; mutual NDA + 1-page DPA attached; automatic 30-day document deletion.
 >
 > **To kick off Day 1 (takes ~10 minutes on your side):**
@@ -244,7 +244,7 @@ Send this immediately after the prospect approves the 48-hour Free 20-PO Accurac
 >
 > *(UK clients: GBP Faster Payments details from our Payoneer GBP receiving account are available on request — `£790` pilot / `£399/mo` retainer.)*
 >
-> As soon as the ACH confirmation and item list come through, I'll start building your cross-reference and send your live forwarding alias within 48 hours.
+> As soon as the ACH confirmation and item list come through, I'll start building your cross-reference and send your live private web workspace within 48 hours.
 >
 > Best,
 > [Your Name]

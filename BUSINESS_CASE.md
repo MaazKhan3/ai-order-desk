@@ -17,7 +17,7 @@
 | Step | What the client gets | Price |
 |---|---|---|
 | Free accuracy test | They send 20 real POs. Within 48h they get a line-by-line accuracy report against their own item master. | $0 |
-| Paid 30-day live pilot (includes setup) | Inbox alias, customer-part-number → SKU cross-reference built from 90 days of order history, customer rules, ERP import template, shadow mode | **$990 one-time** (refunded if line-level accuracy is below 95%) |
+| Paid 30-day Setup & Shadow Pilot (includes setup) | Private web upload workspace, full catalog & SKU cross-reference built from 90 days of order history, customer rules, validated ERP import templates, shadow mode + ongoing tuning until live accuracy clears 95%+ | **$990 one-time** (zero obligation to continue afterward) |
 | Retainer | Up to 600 orders/mo, rule and mapping changes within 1 business day, monthly accuracy and hours-saved report | **$499/mo**, month-to-month |
 | Retainer (Growth) | Up to 1,500 orders/mo | $799/mo |
 
@@ -57,7 +57,7 @@ The market has split into two camps, and a large group of buyers sits between th
 |---|---|---|
 | Recruitment CV reformatting | CVReady $49/mo (100 CVs), RefineCV **free tier** + $50/mo, Allsorter from $16/mo [verified live] | **Killed.** Cheap self-serve tools already serve this. Candidate personal data adds GDPR risk. |
 | Bookkeeper receipt/invoice capture | Hubdoc / Smart Document Capture **included free in every Xero plan**; AutoEntry $13/mo; Dext from $17.70/client [verified live] | **Killed.** The free bundled tool sets the price. |
-| Clay / GTM-engineering retainers | Agencies charge $5,000–$24,000/mo (advancedclient.io, revpartners.io), but Clay has a **free plan** and a $50 Flex tier [verified live] | **Killed.** Heavily saturated with freelancers (including in Pakistan). Results depend on meetings booked, which invites refund fights. |
+| Clay / GTM-engineering retainers | Agencies charge $5,000–$24,000/mo (advancedclient.io, revpartners.io), but Clay has a **free plan** and a $50 Flex tier [verified live] | **Killed.** Heavily saturated with freelancers (including in Pakistan). Results depend on meetings booked, which invites billing disputes. |
 | AI RFP / tender response | AutoRFP $833–$1,299/mo (annual); DeepRFP self-serve $89/user/mo [verified live] | **Killed.** Self-serve already undercuts us. The service is project-based (lumpy revenue), and win rates depend on domain expertise and native-language polish, which is a trust wall. |
 | **Distributor AI order entry** | Logistify $599–$1,199/mo + $1,000 pilot; Upwork $4,750 PO job; $8–$15/order manual cost | **Winner.** Recurring daily pain, hard ROI math, async demo, no certification needed. |
 
@@ -70,13 +70,13 @@ The market has split into two camps, and a large group of buyers sits between th
 **Patches baked into the offer:**
 - **Anchor against payroll, not software.** 300 orders × 11 min ≈ 55 hrs/mo of CSR time, worth ~$1,650/mo at $30/hr loaded cost [secondary benchmark]. $499 is about 30% of the labor it replaces, and every proposal opens with the client's own ROI number.
 - **Sell the work that self-serve tools leave to the buyer.** We build the cross-reference from 90 days of order history, maintain customer-specific rules (UoM, ship-to, "the usual"), and apply rule changes within 1 business day. The buyer configures nothing.
-- **Match the free pilot, then out-guarantee it.** The free 20-PO accuracy test neutralizes Evolio's free pilot. The $990 paid pilot is **refunded if line-level accuracy is below 95%**, and there is **no annual contract**, unlike Logistify's annual-discount pricing.
+- **Proof first, zero lock-in.** The Free 20-PO Accuracy Test ($0 on real or redacted POs) proves accuracy before the buyer pays anything. The $990 30-day Setup & Shadow Pilot includes full catalog/XRef build, validated ERP export formatting, and ongoing rule tuning during the 30 days until live accuracy clears 95%+ with **zero obligation to continue afterward** and **no annual contract**, unlike Logistify's annual-discount pricing.
 - **Qualify for messy inputs.** Target distributors with many PO layouts, email-body orders, and customer part numbers that differ from their own SKUs, which is where template tools fail. Disqualify shops that are mostly EDI or have a single PO layout.
 
 ### Risk 2: Trust and data fear of an offshore solo vendor, plus payment friction
 *Attack:* "A one-person shop in Pakistan wants access to our ERP and customer data?" UK buyers will also ask about GDPR. And how does a US AP clerk pay you?
 **Patches baked into the offer:**
-- **No ERP credentials in Phase 1.** The client adds a forwarding rule (orders@ → our alias). We return a draft order file in their exact ERP import template, plus a review sheet. **Their own CSR clicks import.** Native API push comes later, only via revocable OAuth (QuickBooks Online / Xero).
+- **No ERP credentials in Phase 1.** The client's CSR drops customer POs (PDF, scan, Excel/CSV, `.eml`, or email text) into their private web upload workspace and downloads a validated draft import file in their exact ERP template. **Their own CSR clicks import.** Automated `orders@` email forwarding and native API push (via revocable OAuth for QuickBooks Online / Xero) come later in Phase 2.
 - **Lightweight paperwork, no certification claims.** A one-page DPA and mutual NDA, auto-deletion of documents after 30 days, and liability capped at 3 months of fees. We never claim SOC 2. We **refuse regulated verticals** (medical/pharma with patient data, ITAR/defense distributors).
 - **Payment rails that work from Pakistan today:** Clients pay into a **Payoneer USD receiving account by ACH, so it looks like a domestic US transfer. Fee: 1%** [verified live, payoneer.com/pricing]. Withdrawal to a PKR bank costs **1.2%–4%** [verified live]. Paddle **supports Pakistan sellers** at **5% + 50¢** [verified live]; keep it as a secondary rail for a future self-serve software tier, since Paddle approves only software products [estimate: confirm at Paddle onboarding].
 - **Rails ruled out:** **Wise cannot issue USD account details to Pakistan addresses** [verified live, wise.com help 2810318]. **Stripe does not support Pakistan** [verified live, stripe.com/global]. **Lemon Squeezy closed new sign-ups on Nov 16, 2026** and shuts down Mar 31, 2027 [secondary].
