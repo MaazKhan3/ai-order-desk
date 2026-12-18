@@ -1,0 +1,43 @@
+<div
+  id="od-batch-bar"
+  class="od-batch-bar"
+  data-testid="batch-export-bar"
+  {% if oob %}hx-swap-oob="true"{% endif %}
+>
+  <div class="od-batch-info">
+    <span style="font-weight:700;font-size:0.9rem;">📦 Morning Batch CSV Export:</span>
+    {% if approved_count and approved_count > 0 %}
+      <span class="pill pill-green" data-testid="batch-approved-count">{{ approved_count }} Approved</span>
+      <span style="font-size:0.82rem;color:#475569;">Combine all approved orders into one ERP import file</span>
+    {% else %}
+      <span class="pill pill-muted" data-testid="batch-approved-count">0 Approved</span>
+      <span style="font-size:0.82rem;color:#64748b;">Approve at least 1 order to unlock batch CSV download</span>
+    {% endif %}
+  </div>
+  <div class="od-export-buttons">
+    {% if approved_count and approved_count > 0 %}
+      <a
+        role="button"
+        data-testid="batch-export-qbo"
+        href="/demo/{{ demo.slug }}/export/batch/qbo.csv"
+      >
+        Download Batch QBO CSV ({{ approved_count }} Approved)
+      </a>
+      <a
+        role="button"
+        class="secondary"
+        data-testid="batch-export-xero"
+        href="/demo/{{ demo.slug }}/export/batch/xero.csv"
+      >
+        Download Batch Xero CSV ({{ approved_count }} Approved)
+      </a>
+    {% else %}
+      <button type="button" disabled data-testid="batch-export-qbo-disabled">
+        Download Batch QBO CSV (0 Approved)
+      </button>
+      <button type="button" class="secondary" disabled data-testid="batch-export-xero-disabled">
+        Download Batch Xero CSV (0 Approved)
+      </button>
+    {% endif %}
+  </div>
+</div>

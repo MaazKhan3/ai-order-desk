@@ -9,9 +9,10 @@ from orderdesk.config import Settings
 from orderdesk.db import Database
 from orderdesk.extract.schema import MatchMethod, SkuSuggestion
 from orderdesk.match.codes import detect_code_near_miss, search_code_fuzzy
-from orderdesk.match.crossref import exact_identifier_lookup
+from orderdesk.match.crossref import description_xref_lookup, exact_identifier_lookup
 from orderdesk.match.fuse import FusedCandidate, fuse_candidates
 from orderdesk.match.lexical import search_lexical_bm25
+from orderdesk.match.normalize import DESC_XREF_PREFIX
 from orderdesk.match.semantic import SemanticIndex
 from orderdesk.validate.reasons import ReasonCode
 
@@ -67,7 +68,11 @@ class SkuMatcher:
                 "SELECT customer_part_norm, sku FROM customer_xref WHERE demo_slug = ?",
                 (demo_slug,),
             ).fetchall()
-            return [(r["customer_part_norm"], r["sku"]) for r in rows]
+            return [
+                (r["customer_part_norm"], r["sku"])
+                for r in rows
+                if not str(r["customer_part_norm"]).startswith(DESC_XREF_PREFIX)
+            ]
         finally:
             conn.close()
 
@@ -103,6 +108,26 @@ class SkuMatcher:
                 suggestions=[],
                 retriever_top1={"exact": exact.item["sku"]},
             )
+
+        # Fallback to saved shorthand description XRef when no part number was supplied
+        if not (customer_part_number and str(customer_part_number).strip()):
+            desc_exact = description_xref_lookup(
+                db=self.db,
+                demo_slug=demo_slug,
+                raw_description=description,
+                customer_id=customer_id,
+                catalog_by_sku=catalog_by_sku,
+            )
+            if desc_exact is not None:
+                return MatchDecision(
+                    matched_sku=desc_exact.item["sku"],
+                    matched_item=desc_exact.item,
+                    method=desc_exact.method,
+                    score=1.0,
+                    reason_codes=[],
+                    suggestions=[],
+                    retriever_top1={"exact": desc_exact.item["sku"]},
+                )
 
         # Check near-miss code rule BEFORE fuzzy auto-accept!
         # PLAN.md §5: A near-miss code (e.g. ABC-1001 vs ABC-1007) is NEVER green.

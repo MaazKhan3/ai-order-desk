@@ -4,6 +4,16 @@
 </article>
 {% else %}
 
+{% if include_oob_batch %}
+{% with oob=True %}{% include "partials/batch_bar.html" %}{% endwith %}
+{% endif %}
+
+{% if form_error %}
+<div class="od-form-error" data-testid="review-form-error">
+  ⚠ {{ form_error }}
+</div>
+{% endif %}
+
 {% if confirmed_banner %}
 <div class="od-toast-confirmed" data-testid="confirm-toast">
   🔵 {{ confirmed_banner }}
@@ -115,11 +125,57 @@
     <h3>
       <span>📋 Validated Sales Order Draft</span>
       {% if order.header.status.value == 'GREEN' %}
-        <span class="pill pill-green">Header: 🟢 GREEN</span>
+        <span class="pill pill-green" data-testid="header-status-pill">Header: 🟢 GREEN</span>
       {% else %}
-        <span class="pill pill-red">Header: 🔴 {{ order.header.reason_codes | join(', ') }}</span>
+        <span class="pill pill-red" data-testid="header-status-pill">Header: 🔴 {{ order.header.reason_codes | join(', ') }}</span>
       {% endif %}
     </h3>
+
+    {% if order.header.status.value == 'RED' %}
+    <form
+      class="od-header-edit-box"
+      data-testid="header-edit-form"
+      hx-post="/orders/{{ order.upload_id }}/confirm-header"
+      hx-target="#review-stage"
+      hx-swap="innerHTML"
+    >
+      <div class="od-reason-list" style="margin-bottom:0.5rem;">
+        {% for rc in order.header.reason_codes %}
+        <span class="pill pill-red">⚠ {{ rc }}: {{ reason_labels.get(rc, rc) }}</span>
+        {% endfor %}
+      </div>
+      <div style="font-size:0.8rem;font-weight:700;color:#7f1d1d;margin-bottom:0.5rem;">
+        Edit &amp; Approve Header to unlock export:
+      </div>
+      <div class="od-header-edit-grid">
+        <label>
+          PO Number *
+          <input type="text" name="po_number" data-testid="hdr-input-po" value="{{ order.header.po_number or '' }}" placeholder="e.g. PO-2026-1001" required>
+        </label>
+        <label>
+          Customer Name *
+          <input type="text" name="customer_name" data-testid="hdr-input-customer" value="{{ order.header.customer_name or '' }}" placeholder="Buyer company name" required>
+        </label>
+        <label>
+          Order Date *
+          <input type="text" name="order_date" data-testid="hdr-input-order-date" value="{{ order.header.order_date or today_iso }}" placeholder="YYYY-MM-DD" required>
+        </label>
+        <label>
+          Req. Ship Date
+          <input type="text" name="req_ship_date" data-testid="hdr-input-ship-date" value="{{ order.header.requested_ship_date or '' }}" placeholder="YYYY-MM-DD (optional)">
+        </label>
+        <label class="span-full">
+          Ship To Address *
+          <input type="text" name="ship_to" data-testid="hdr-input-ship-to" value="{{ order.header.ship_to or '' }}" placeholder="Street, City, State ZIP (or Will Call)" required>
+        </label>
+      </div>
+      <div style="margin-top:0.55rem;display:flex;justify-content:flex-end;">
+        <button type="submit" data-testid="confirm-header-btn" style="width:auto;margin:0;padding:0.4rem 0.95rem;font-size:0.82rem;">
+          Confirm Header
+        </button>
+      </div>
+    </form>
+    {% endif %}
 
     <div class="od-header-grid">
       <div class="od-hfield" onclick="odPulseHighlight('hdr_po_number', '{{ header_cells.get('po_number', '') }}')">
@@ -236,6 +292,7 @@
                     data-testid="confirm-sugg-{{ ln.line_no }}-{{ loop.index }}"
                     hx-post="/demo/{{ demo.slug }}/uploads/{{ order.upload_id }}/confirm-ui"
                     hx-vals='{"line_no": {{ ln.line_no }}, "sku": "{{ s.sku }}", "save_xref": true}'
+                    hx-include="#line-qty-price-{{ ln.line_no }}"
                     hx-target="#review-stage"
                     hx-swap="innerHTML"
                   >
@@ -244,25 +301,84 @@
                 </div>
                 {% endfor %}
               </div>
-              {% elif ln.matched_sku %}
-              <button
-                type="button"
-                data-testid="confirm-override-{{ ln.line_no }}"
+              {% endif %}
+
+              <form
+                class="od-manual-line-form"
+                data-testid="manual-confirm-form-{{ ln.line_no }}"
                 hx-post="/demo/{{ demo.slug }}/uploads/{{ order.upload_id }}/confirm-ui"
-                hx-vals='{"line_no": {{ ln.line_no }}, "sku": "{{ ln.matched_sku }}", "save_xref": false}'
                 hx-target="#review-stage"
                 hx-swap="innerHTML"
-                style="width:auto;padding:0.35rem 0.8rem;font-size:0.8rem;margin:0;"
               >
-                Approve Flagged Line ({{ ln.matched_sku }})
-              </button>
-              {% endif %}
+                <input type="hidden" name="line_no" value="{{ ln.line_no }}">
+                <input type="hidden" name="manual_form" value="1">
+                <div class="od-manual-line-title">
+                  Manual SKU Picker &amp; Qty / Price Override:
+                </div>
+                <div class="od-manual-line-grid">
+                  <label class="sku-col">
+                    Catalog SKU *
+                    <input
+                      type="text"
+                      name="sku"
+                      list="tenant-skus-{{ order.upload_id }}"
+                      data-testid="manual-sku-input-{{ ln.line_no }}"
+                      value="{{ ln.matched_sku or (ln.suggestions[0].sku if ln.suggestions else '') }}"
+                      placeholder="Type SKU or description…"
+                      required
+                    >
+                  </label>
+                  <div id="line-qty-price-{{ ln.line_no }}" class="od-qty-price-group">
+                    <label>
+                      Qty *
+                      <input
+                        type="number"
+                        name="qty"
+                        step="any"
+                        min="0.0001"
+                        data-testid="manual-qty-input-{{ ln.line_no }}"
+                        value="{{ ln.qty or ln.raw_qty or '' }}"
+                        placeholder="Qty"
+                        required
+                      >
+                    </label>
+                    <label>
+                      Unit Price
+                      <input
+                        type="number"
+                        name="unit_price"
+                        step="0.01"
+                        min="0"
+                        data-testid="manual-price-input-{{ ln.line_no }}"
+                        value="{{ ln.unit_price or '' }}"
+                        placeholder="Catalog"
+                      >
+                    </label>
+                  </div>
+                  <div class="od-manual-actions">
+                    <label class="od-xref-check">
+                      <input type="checkbox" name="save_xref" value="true" checked>
+                      Save XRef
+                    </label>
+                    <button type="submit" data-testid="manual-confirm-btn-{{ ln.line_no }}">
+                      Confirm Line
+                    </button>
+                  </div>
+                </div>
+              </form>
             </td>
           </tr>
           {% endif %}
           {% endfor %}
         </tbody>
       </table>
+      {% if catalog_items %}
+      <datalist id="tenant-skus-{{ order.upload_id }}">
+        {% for it in catalog_items %}
+        <option value="{{ it.sku }}">{{ it.sku }} — {{ it.description }} ({{ it.uom }}{% if it.price %} · {{ it.price }}{% endif %})</option>
+        {% endfor %}
+      </datalist>
+      {% endif %}
     </div>
   </div>
 </div>

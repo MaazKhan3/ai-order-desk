@@ -8,7 +8,8 @@ import json
 import secrets
 import shutil
 from contextlib import asynccontextmanager
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any
 
@@ -29,14 +30,16 @@ from orderdesk.export.export_validators import (
     validate_xero_csv,
 )
 from orderdesk.export.generic_xlsx import export_generic_xlsx
-from orderdesk.export.qbo_csv import export_qbo_csv
-from orderdesk.export.xero_csv import export_xero_csv
+from orderdesk.export.qbo_csv import export_qbo_csv, export_qbo_csv_batch
+from orderdesk.export.xero_csv import export_xero_csv, export_xero_csv_batch
 from orderdesk.extract.budget import FreeTierPolicyError, SpendCapExceededError, SpendGuard
 from orderdesk.extract.schema import LineStatus, ValidatedOrder
 from orderdesk.ingest.detect import InputLimitError
-from orderdesk.match.normalize import normalize_code
+from orderdesk.match.normalize import normalize_code, normalize_shorthand_xref_key
 from orderdesk.match.semantic import SemanticIndex
 from orderdesk.pipeline import process_po
+from orderdesk.validate.dates import parse_po_date
+from orderdesk.validate.money import compute_line_total
 from orderdesk.validate.reasons import REASON_LABELS
 
 WEB_DIR = Path(__file__).parent / "web"
@@ -145,10 +148,37 @@ def _build_email_highlighted_html(source_text: str, spans: list[tuple[int, int, 
     return "".join(out)
 
 
+def _get_approved_orders(db: Database, slug: str) -> list[ValidatedOrder]:
+    """Return all non-expired approved (`export_enabled == True`) orders for `slug`."""
+    now_iso = datetime.now(timezone.utc).isoformat()
+    catalog_skus = {it["sku"] for it in db.get_catalog_items(slug)}
+    conn = db.connect()
+    try:
+        rows = conn.execute(
+            "SELECT result_json FROM uploads WHERE demo_slug = ? AND expires_at > ? ORDER BY created_at ASC",
+            (slug, now_iso),
+        ).fetchall()
+    finally:
+        conn.close()
+
+    approved: list[ValidatedOrder] = []
+    for r in rows:
+        try:
+            order = ValidatedOrder.model_validate_json(r["result_json"])
+        except Exception:
+            continue
+        if order.export_enabled and validate_order_ready_for_export(order, catalog_skus).valid:
+            approved.append(order)
+    return approved
+
+
 def _review_context(
     demo: dict[str, Any],
     order: ValidatedOrder,
     confirmed_banner: str | None = None,
+    db: Database | None = None,
+    include_oob_batch: bool = False,
+    form_error: str | None = None,
 ) -> dict[str, Any]:
     """Prepare left-pane highlights (PDF bbox / Excel cells / Email spans) and KPI numbers."""
     meta = order.meta or {}
@@ -202,6 +232,9 @@ def _review_context(
 
     # Estimated manual typing time saved: 4 min header + ~1.5 min per line (benchmark 8-15 min/order)
     est_minutes_saved = round(min(25.0, max(4.0, 4.0 + 1.5 * len(order.lines))), 1)
+    slug = str(demo.get("slug") or order.demo_slug)
+    catalog_items = db.get_catalog_items(slug) if db is not None else []
+    approved_count = len(_get_approved_orders(db, slug)) if db is not None else (1 if order.export_enabled else 0)
 
     return {
         "demo": demo,
@@ -218,8 +251,20 @@ def _review_context(
         "reason_labels": REASON_LABELS,
         "est_minutes_saved": est_minutes_saved,
         "confirmed_banner": confirmed_banner,
+        "catalog_items": catalog_items,
+        "approved_count": approved_count,
+        "include_oob_batch": include_oob_batch,
+        "today_iso": date.today().isoformat(),
+        "form_error": form_error,
         "error_message": None,
     }
+
+
+def _extract_sku_code(raw_sku: str) -> str:
+    cleaned = (raw_sku or "").strip()
+    if " — " in cleaned:
+        cleaned = cleaned.split(" — ", 1)[0].strip()
+    return cleaned
 
 
 def _confirm_line_in_db(
@@ -229,6 +274,8 @@ def _confirm_line_in_db(
     line_no: int,
     sku: str,
     save_xref: bool = True,
+    qty: str | None = None,
+    unit_price: str | None = None,
 ) -> tuple[ValidatedOrder, str]:
     conn = db.connect()
     try:
@@ -242,34 +289,84 @@ def _confirm_line_in_db(
     finally:
         conn.close()
 
+    clean_sku = _extract_sku_code(sku)
     catalog_by_sku = {item["sku"]: item for item in db.get_catalog_items(slug)}
-    if sku not in catalog_by_sku:
-        raise HTTPException(status_code=400, detail=f"SKU '{sku}' not in catalog.")
+    if clean_sku not in catalog_by_sku:
+        raise HTTPException(status_code=400, detail=f"SKU '{clean_sku}' not in catalog.")
 
     target_line = next((ln for ln in order.lines if ln.line_no == line_no), None)
     if not target_line:
         raise HTTPException(status_code=404, detail=f"Line {line_no} not found.")
 
-    item = catalog_by_sku[sku]
+    item = catalog_by_sku[clean_sku]
+
+    # Resolve & strictly validate positive quantity (never fall back silently to '1')
+    raw_qty_in = qty.strip() if (qty is not None and str(qty).strip() != "") else (target_line.qty or "")
+    if not str(raw_qty_in).strip():
+        raise HTTPException(
+            status_code=400,
+            detail=f"Line #{line_no} is missing quantity; enter a positive Qty before confirming.",
+        )
+    try:
+        qty_dec = Decimal(str(raw_qty_in).strip())
+    except InvalidOperation as exc:
+        raise HTTPException(status_code=400, detail=f"Invalid quantity '{raw_qty_in}'.") from exc
+    if qty_dec <= Decimal("0"):
+        raise HTTPException(status_code=400, detail=f"Line #{line_no} quantity must be greater than 0.")
+
+    # Resolve unit_price (explicit edit -> existing line price -> catalog price -> 0.00)
+    price_source = target_line.price_source
+    if unit_price is not None and str(unit_price).strip() != "":
+        try:
+            price_dec = Decimal(str(unit_price).strip())
+        except InvalidOperation as exc:
+            raise HTTPException(status_code=400, detail=f"Invalid unit price '{unit_price}'.") from exc
+        if price_dec < Decimal("0"):
+            raise HTTPException(status_code=400, detail="Unit price cannot be negative.")
+        price_source = "po"
+    elif target_line.unit_price is not None and str(target_line.unit_price).strip() != "":
+        try:
+            price_dec = Decimal(str(target_line.unit_price).strip())
+        except InvalidOperation:
+            price_dec = Decimal("0.00")
+    elif item.get("price"):
+        price_dec = Decimal(str(item["price"]))
+        price_source = "catalog"
+    else:
+        price_dec = Decimal("0.00")
+        price_source = "none"
+
     target_line.matched_sku = item["sku"]
     target_line.matched_description = item["description"]
+    target_line.qty = str(qty_dec.normalize())
+    target_line.uom = target_line.uom or item.get("uom") or "EA"
+    target_line.unit_price = f"{price_dec:.2f}"
+    target_line.price_source = price_source
+    target_line.line_total = f"{compute_line_total(qty_dec, price_dec, price_basis=target_line.price_basis):.2f}"
     target_line.status = LineStatus.CONFIRMED
     target_line.reason_codes = []
-    if not target_line.unit_price and item.get("price"):
-        target_line.unit_price = item["price"]
-        target_line.price_source = "catalog"
 
-    saved_msg = f"Line #{line_no} confirmed as {item['sku']}."
-    if save_xref and target_line.customer_part_number:
-        norm = normalize_code(target_line.customer_part_number)
-        if norm:
-            cust = (order.header.customer_name or "*").strip()
-            db.upsert_xref(slug, cust, norm, target_line.customer_part_number, item["sku"])
-            saved_msg = (
-                f"Line #{line_no} confirmed as {item['sku']}. "
-                f"Saved '{target_line.customer_part_number}' → {item['sku']} to your cross-reference, "
-                "so next time this is an exact match!"
-            )
+    saved_msg = f"Line #{line_no} confirmed as {item['sku']} (Qty {target_line.qty} @ {target_line.unit_price})."
+    if save_xref:
+        cust = (order.header.customer_name or "*").strip()
+        if target_line.customer_part_number and target_line.customer_part_number.strip():
+            norm = normalize_code(target_line.customer_part_number)
+            if norm:
+                db.upsert_xref(slug, cust, norm, target_line.customer_part_number, item["sku"])
+                saved_msg = (
+                    f"Line #{line_no} confirmed as {item['sku']}. "
+                    f"Saved '{target_line.customer_part_number}' → {item['sku']} to your cross-reference, "
+                    "so next time this is an exact match!"
+                )
+        elif target_line.description and target_line.description.strip():
+            desc_key = normalize_shorthand_xref_key(target_line.description)
+            if desc_key:
+                db.upsert_xref(slug, cust, desc_key, target_line.description.strip(), item["sku"])
+                saved_msg = (
+                    f"Line #{line_no} confirmed as {item['sku']}. "
+                    f"Saved shorthand '{target_line.description.strip()}' → {item['sku']} to your cross-reference, "
+                    "so next time this auto-matches!"
+                )
 
     order.green_count = sum(1 for ln in order.lines if ln.status == LineStatus.GREEN)
     order.red_count = sum(1 for ln in order.lines if ln.status == LineStatus.RED)
@@ -281,14 +378,121 @@ def _confirm_line_in_db(
             "UPDATE uploads SET result_json = ?, status = ? WHERE id = ?",
             (order.model_dump_json(), "READY" if order.export_enabled else "NEEDS_REVIEW", upload_id),
         )
-    db.log_event(slug, "line_confirmed", {"upload_id": upload_id, "line_no": line_no, "sku": sku, "save_xref": save_xref})
+    db.log_event(
+        slug,
+        "line_confirmed",
+        {
+            "upload_id": upload_id,
+            "line_no": line_no,
+            "sku": item["sku"],
+            "qty": target_line.qty,
+            "unit_price": target_line.unit_price,
+            "save_xref": save_xref,
+        },
+    )
     return order, saved_msg
+
+
+def _normalize_confirm_date(raw_val: str | None, field_label: str, locale: str = "US", required: bool = True) -> str | None:
+    val = (raw_val or "").strip()
+    if not val:
+        if required:
+            raise HTTPException(status_code=400, detail=f"{field_label} is required.")
+        return None
+    try:
+        return date.fromisoformat(val).isoformat()
+    except ValueError:
+        pass
+    parsed = parse_po_date(val, locale=locale, is_requested_ship_date=False)
+    if parsed.iso_date:
+        return parsed.iso_date
+    raise HTTPException(status_code=400, detail=f"Invalid {field_label} '{val}' (use YYYY-MM-DD).")
+
+
+def _confirm_header_in_db(
+    db: Database,
+    upload_id: str,
+    po_number: str,
+    customer_name: str,
+    ship_to: str,
+    order_date: str,
+    req_ship_date: str | None = None,
+    slug_hint: str | None = None,
+) -> tuple[dict[str, Any], ValidatedOrder, str]:
+    conn = db.connect()
+    try:
+        if slug_hint:
+            row = conn.execute(
+                "SELECT demo_slug, result_json FROM uploads WHERE id = ? AND demo_slug = ?",
+                (upload_id, slug_hint),
+            ).fetchone()
+        else:
+            row = conn.execute(
+                "SELECT demo_slug, result_json FROM uploads WHERE id = ?",
+                (upload_id,),
+            ).fetchone()
+        if not row:
+            raise HTTPException(status_code=404, detail="Order upload not found or expired")
+        slug = str(row["demo_slug"])
+        order = ValidatedOrder.model_validate_json(row["result_json"])
+    finally:
+        conn.close()
+
+    demo = db.get_demo(slug)
+    if not demo:
+        raise HTTPException(status_code=404, detail="Demo workspace not found")
+
+    po_clean = (po_number or "").strip()
+    cust_clean = (customer_name or "").strip()
+    ship_clean = (ship_to or "").strip()
+    if not po_clean:
+        raise HTTPException(status_code=400, detail="PO Number is required to confirm header.")
+    if not cust_clean:
+        raise HTTPException(status_code=400, detail="Customer Name is required to confirm header.")
+    if not ship_clean:
+        raise HTTPException(status_code=400, detail="Ship To address is required to confirm header.")
+
+    loc = str(demo.get("locale") or "US")
+    ord_iso = _normalize_confirm_date(order_date, "Order Date", locale=loc, required=True)
+    req_iso = _normalize_confirm_date(req_ship_date, "Requested Ship Date", locale=loc, required=False)
+
+    order.header.po_number = po_clean
+    order.header.customer_name = cust_clean
+    order.header.ship_to = ship_clean
+    order.header.order_date = ord_iso
+    order.header.requested_ship_date = req_iso
+    order.header.reason_codes = []
+    order.header.status = LineStatus.GREEN
+
+    order.green_count = sum(1 for ln in order.lines if ln.status == LineStatus.GREEN)
+    order.red_count = sum(1 for ln in order.lines if ln.status == LineStatus.RED)
+    order.confirmed_count = sum(1 for ln in order.lines if ln.status == LineStatus.CONFIRMED)
+    order.export_enabled = (order.red_count == 0) and (order.header.status != LineStatus.RED) and len(order.lines) > 0
+
+    with db.transaction() as conn:
+        conn.execute(
+            "UPDATE uploads SET po_number = ?, result_json = ?, status = ? WHERE id = ?",
+            (po_clean, order.model_dump_json(), "READY" if order.export_enabled else "NEEDS_REVIEW", upload_id),
+        )
+    db.log_event(slug, "header_confirmed", {"upload_id": upload_id, "po_number": po_clean})
+    banner = f"Header confirmed for PO #{po_clean} ({cust_clean})."
+    return demo, order, banner
 
 
 class ConfirmLineRequest(BaseModel):
     line_no: int
     sku: str
     save_xref: bool = True
+    qty: str | None = None
+    unit_price: str | None = None
+
+
+class ConfirmHeaderRequest(BaseModel):
+    po_number: str
+    customer_name: str
+    ship_to: str
+    order_date: str
+    req_ship_date: str | None = None
 
 
 class ClientEventRequest(BaseModel):
@@ -416,10 +620,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             raise HTTPException(status_code=404, detail="Demo not found")
         db.log_event(slug, "demo_opened", {})
         samples = _load_demo_samples(cfg, slug)
+        approved_count = len(_get_approved_orders(db, slug))
         return templates.TemplateResponse(
             request=request,
             name="demo.html",
-            context={"demo": demo, "samples": samples, "ttl_hours": cfg.ttl_hours},
+            context={
+                "demo": demo,
+                "samples": samples,
+                "ttl_hours": cfg.ttl_hours,
+                "approved_count": approved_count,
+                "contact_email": cfg.contact_email.strip(),
+            },
         )
 
     @app.post("/demo/{slug}/sample/{sample_id}", response_class=HTMLResponse)
@@ -452,7 +663,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 ip_address=client_ip,
                 render_digital_images=True,
             )
-            ctx = _review_context(demo, order)
+            ctx = _review_context(demo, order, db=db, include_oob_batch=True)
         except Exception as exc:
             ctx = {"demo": demo, "error_message": str(exc)}
 
@@ -492,32 +703,178 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 filename=filename,
                 raw_text=raw_text,
                 semantic_index=semantic_index,
-                is_prospect_data=(cfg.llm_provider == "gemini" and cfg.gemini_tier == "paid"),
+                is_prospect_data=(cfg.strict_zdr or (cfg.llm_provider == "gemini" and cfg.gemini_tier == "paid")),
                 check_duplicate_po=True,
                 ip_address=client_ip,
                 render_digital_images=True,
             )
-            ctx = _review_context(demo, order)
+            ctx = _review_context(demo, order, db=db, include_oob_batch=True)
         except (InputLimitError, SpendCapExceededError, FreeTierPolicyError, ValueError) as exc:
             ctx = {"demo": demo, "error_message": str(exc)}
 
         return templates.TemplateResponse(request=request, name="partials/review_panel.html", context=ctx)
 
     @app.post("/demo/{slug}/uploads/{upload_id}/confirm-ui", response_class=HTMLResponse)
-    def demo_confirm_ui(
+    async def demo_confirm_ui(
         request: Request,
         slug: str,
         upload_id: str,
         line_no: int = Form(...),
         sku: str = Form(...),
-        save_xref: bool = Form(default=True),
+        qty: str | None = Form(default=None),
+        unit_price: str | None = Form(default=None),
+        manual_form: str | None = Form(default=None),
+        save_xref: bool | None = Form(default=None),
     ) -> HTMLResponse:
         demo = db.get_demo(slug)
         if not demo:
             raise HTTPException(status_code=404, detail="Demo not found")
-        order, banner = _confirm_line_in_db(db, slug, upload_id, line_no=line_no, sku=sku, save_xref=save_xref)
-        ctx = _review_context(demo, order, confirmed_banner=banner)
+        # In an HTML checkbox form, unchecked sends save_xref=None; Top-3 hx-vals sends save_xref=true
+        if manual_form == "1":
+            eff_save_xref = bool(save_xref)
+        else:
+            eff_save_xref = True if save_xref is None else bool(save_xref)
+        try:
+            order, banner = _confirm_line_in_db(
+                db,
+                slug,
+                upload_id,
+                line_no=line_no,
+                sku=sku,
+                save_xref=eff_save_xref,
+                qty=qty,
+                unit_price=unit_price,
+            )
+            ctx = _review_context(demo, order, confirmed_banner=banner, db=db, include_oob_batch=True)
+        except HTTPException as exc:
+            if exc.status_code == 400 and "hx-request" in request.headers:
+                conn = db.connect()
+                try:
+                    r = conn.execute("SELECT result_json FROM uploads WHERE id = ?", (upload_id,)).fetchone()
+                finally:
+                    conn.close()
+                if r:
+                    cur_order = ValidatedOrder.model_validate_json(r["result_json"])
+                    ctx = _review_context(demo, cur_order, db=db, include_oob_batch=True, form_error=str(exc.detail))
+                    return templates.TemplateResponse(request=request, name="partials/review_panel.html", context=ctx)
+            raise
         return templates.TemplateResponse(request=request, name="partials/review_panel.html", context=ctx)
+
+    @app.post("/orders/{order_id}/confirm-header", response_model=None)
+    async def confirm_header_route(request: Request, order_id: str) -> Response:
+        ctype = (request.headers.get("content-type") or "").lower()
+        is_json = "application/json" in ctype
+        if is_json:
+            payload = await request.json()
+            body = ConfirmHeaderRequest.model_validate(payload)
+            _demo, order, _banner = _confirm_header_in_db(
+                db=db,
+                upload_id=order_id,
+                po_number=body.po_number,
+                customer_name=body.customer_name,
+                ship_to=body.ship_to,
+                order_date=body.order_date,
+                req_ship_date=body.req_ship_date,
+            )
+            return Response(content=order.model_dump_json(), media_type="application/json")
+
+        form = await request.form()
+        try:
+            demo, order, banner = _confirm_header_in_db(
+                db=db,
+                upload_id=order_id,
+                po_number=str(form.get("po_number") or ""),
+                customer_name=str(form.get("customer_name") or ""),
+                ship_to=str(form.get("ship_to") or ""),
+                order_date=str(form.get("order_date") or ""),
+                req_ship_date=str(form.get("req_ship_date") or "") or None,
+            )
+            ctx = _review_context(demo, order, confirmed_banner=banner, db=db, include_oob_batch=True)
+            return templates.TemplateResponse(request=request, name="partials/review_panel.html", context=ctx)
+        except HTTPException as exc:
+            if exc.status_code == 400 and "hx-request" in request.headers:
+                conn = db.connect()
+                try:
+                    r = conn.execute("SELECT demo_slug, result_json FROM uploads WHERE id = ?", (order_id,)).fetchone()
+                finally:
+                    conn.close()
+                if r:
+                    d = db.get_demo(str(r["demo_slug"])) or {"slug": r["demo_slug"], "currency": "USD", "locale": "US"}
+                    cur_order = ValidatedOrder.model_validate_json(r["result_json"])
+                    ctx = _review_context(d, cur_order, db=db, include_oob_batch=True, form_error=str(exc.detail))
+                    return templates.TemplateResponse(request=request, name="partials/review_panel.html", context=ctx)
+            raise
+
+    @app.post("/demo/{slug}/uploads/{upload_id}/confirm-header-ui", response_class=HTMLResponse)
+    def demo_confirm_header_ui(
+        request: Request,
+        slug: str,
+        upload_id: str,
+        po_number: str = Form(...),
+        customer_name: str = Form(...),
+        ship_to: str = Form(...),
+        order_date: str = Form(...),
+        req_ship_date: str | None = Form(default=None),
+    ) -> HTMLResponse:
+        demo, order, banner = _confirm_header_in_db(
+            db=db,
+            upload_id=upload_id,
+            po_number=po_number,
+            customer_name=customer_name,
+            ship_to=ship_to,
+            order_date=order_date,
+            req_ship_date=req_ship_date,
+            slug_hint=slug,
+        )
+        ctx = _review_context(demo, order, confirmed_banner=banner, db=db, include_oob_batch=True)
+        return templates.TemplateResponse(request=request, name="partials/review_panel.html", context=ctx)
+
+    @app.get("/demo/{slug}/export/batch/{fmt_file}")
+    def export_batch_orders(slug: str, fmt_file: str) -> Response:
+        demo = db.get_demo(slug)
+        if not demo:
+            raise HTTPException(status_code=404, detail="Demo not found")
+
+        orders = _get_approved_orders(db, slug)
+        if not orders:
+            raise HTTPException(status_code=400, detail="No approved orders available for batch export.")
+
+        catalog_skus = {it["sku"] for it in db.get_catalog_items(slug)}
+        locale = demo.get("locale", "US")
+        currency = demo.get("currency", "USD")
+        fmt_clean = fmt_file.lower().removesuffix(".csv")
+
+        if fmt_clean == "qbo":
+            try:
+                payload = export_qbo_csv_batch(orders, locale=locale)
+            except ValueError as exc:
+                raise HTTPException(status_code=422, detail=str(exc)) from exc
+            val = validate_qbo_csv(payload, catalog_skus, locale=locale)
+            if not val.valid:
+                raise HTTPException(status_code=422, detail="Batch QBO export failed validation: " + "; ".join(val.errors))
+            db.log_event(slug, "batch_export_clicked", {"format": "qbo", "orders": len(orders)})
+            return Response(
+                content=payload.encode("utf-8"),
+                media_type="text/csv; charset=utf-8",
+                headers={"Content-Disposition": f'attachment; filename="{slug}_batch_qbo_invoices.csv"'},
+            )
+
+        if fmt_clean == "xero":
+            try:
+                payload = export_xero_csv_batch(orders, locale=locale, currency=currency)
+            except ValueError as exc:
+                raise HTTPException(status_code=422, detail=str(exc)) from exc
+            val = validate_xero_csv(payload, catalog_skus, locale=locale)
+            if not val.valid:
+                raise HTTPException(status_code=422, detail="Batch Xero export failed validation: " + "; ".join(val.errors))
+            db.log_event(slug, "batch_export_clicked", {"format": "xero", "orders": len(orders)})
+            return Response(
+                content=payload.encode("utf-8"),
+                media_type="text/csv; charset=utf-8",
+                headers={"Content-Disposition": f'attachment; filename="{slug}_batch_xero_invoices.csv"'},
+            )
+
+        raise HTTPException(status_code=400, detail=f"Unsupported batch format '{fmt_file}'. Use qbo.csv or xero.csv.")
 
     @app.get("/demo/{slug}/uploads/{upload_id}/page/{page_num}.png")
     def get_page_image(slug: str, upload_id: str, page_num: int) -> FileResponse:
@@ -645,7 +1002,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.post("/api/demos/{slug}/events")
     def api_log_event(slug: str, body: ClientEventRequest) -> dict[str, str]:
-        allowed = {"demo_opened", "sample_clicked", "upload", "line_confirmed", "export_clicked", "roi_changed", "cta_clicked"}
+        allowed = {
+            "demo_opened",
+            "sample_clicked",
+            "upload",
+            "line_confirmed",
+            "header_confirmed",
+            "export_clicked",
+            "batch_export_clicked",
+            "roi_changed",
+            "cta_clicked",
+        }
         if body.event_type not in allowed:
             raise HTTPException(status_code=400, detail="Unsupported event type")
         db.log_event(slug, body.event_type, body.payload)
@@ -720,7 +1087,30 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.post("/api/demos/{slug}/uploads/{upload_id}/confirm", response_model=ValidatedOrder)
     def api_confirm_line(slug: str, upload_id: str, body: ConfirmLineRequest) -> ValidatedOrder:
-        order, _ = _confirm_line_in_db(db, slug, upload_id, body.line_no, body.sku, body.save_xref)
+        order, _ = _confirm_line_in_db(
+            db,
+            slug,
+            upload_id,
+            body.line_no,
+            body.sku,
+            body.save_xref,
+            qty=body.qty,
+            unit_price=body.unit_price,
+        )
+        return order
+
+    @app.post("/api/demos/{slug}/uploads/{upload_id}/confirm-header", response_model=ValidatedOrder)
+    def api_confirm_header(slug: str, upload_id: str, body: ConfirmHeaderRequest) -> ValidatedOrder:
+        _demo, order, _ = _confirm_header_in_db(
+            db=db,
+            upload_id=upload_id,
+            po_number=body.po_number,
+            customer_name=body.customer_name,
+            ship_to=body.ship_to,
+            order_date=body.order_date,
+            req_ship_date=body.req_ship_date,
+            slug_hint=slug,
+        )
         return order
 
     return app

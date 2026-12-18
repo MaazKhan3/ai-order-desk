@@ -50,8 +50,36 @@ class SpendGuard:
         rem = self.settings.spend_cap_usd - self.total_spent_usd()
         return max(Decimal("0.000000"), rem.quantize(MICRO_DOLLAR, rounding=ROUND_HALF_UP))
 
-    def enforce_data_policy(self, provider: str, tier: str, is_prospect_data: bool) -> None:
-        """PLAN.md §3: free tier is ONLY for synthetic/public sample POs, never real prospect POs."""
+    def enforce_data_policy(
+        self,
+        provider: str,
+        tier: str,
+        is_prospect_data: bool,
+        base_url: str | None = None,
+        api_key: str | None = None,
+    ) -> None:
+        """Enforce free-tier prospect data restrictions and ORDERDESK_STRICT_ZDR."""
+        eff_base = (base_url if base_url is not None else self.settings.resolved_openai_base_url) or ""
+        eff_key = (api_key if api_key is not None else (self.settings.openai_api_key or "")).strip()
+        is_groq = "groq.com" in eff_base.lower() or eff_key.startswith("gsk_")
+
+        if self.settings.strict_zdr:
+            if provider == "mock":
+                raise FreeTierPolicyError(
+                    "STRICT_ZDR enabled: mock LLM provider is blocked. "
+                    "Configure paid OpenAI ZDR (ORDERDESK_LLM_PROVIDER=openai with sk-... key)."
+                )
+            if provider == "gemini" and tier == "free":
+                raise FreeTierPolicyError(
+                    "STRICT_ZDR enabled: Gemini free tier is blocked. "
+                    "Switch to paid OpenAI ZDR or ORDERDESK_GEMINI_TIER=paid."
+                )
+            if provider == "openai" and (is_groq or tier == "free"):
+                raise FreeTierPolicyError(
+                    "STRICT_ZDR enabled: Groq / free-tier OpenAI-compatible endpoint is blocked. "
+                    "Provide a paid OpenAI API key (sk-...) with Zero Data Retention."
+                )
+
         if is_prospect_data and provider == "gemini" and tier == "free":
             raise FreeTierPolicyError(
                 "Refused to send real prospect PO data to Gemini free tier. "

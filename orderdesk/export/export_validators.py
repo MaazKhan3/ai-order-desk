@@ -40,6 +40,14 @@ def validate_order_ready_for_export(order: ValidatedOrder, catalog_skus: set[str
             errors.append(f"Line {ln.line_no} has no matched SKU.")
         elif catalog_skus and ln.matched_sku not in catalog_skus:
             errors.append(f"Line {ln.line_no} SKU '{ln.matched_sku}' does not exist in demo catalog.")
+        if ln.qty is None or not str(ln.qty).strip():
+            errors.append(f"Line {ln.line_no} is missing quantity.")
+        else:
+            try:
+                if Decimal(str(ln.qty).strip()) <= Decimal("0"):
+                    errors.append(f"Line {ln.line_no} has non-positive quantity '{ln.qty}'.")
+            except InvalidOperation:
+                errors.append(f"Line {ln.line_no} has invalid quantity '{ln.qty}'.")
     return ExportValidationResult(valid=len(errors) == 0, errors=errors)
 
 

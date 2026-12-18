@@ -220,6 +220,151 @@ main.od-container {
   font-weight: 600;
 }
 
+.od-form-error {
+  background: var(--od-red-bg);
+  color: var(--od-red-fg);
+  border: 1px solid #fca5a5;
+  border-radius: 8px;
+  padding: 0.65rem 1rem;
+  margin-bottom: 0.9rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+/* Morning Batch CSV Bar */
+.od-batch-bar {
+  background: var(--od-surface);
+  border: 1px solid var(--od-border);
+  border-radius: 10px;
+  padding: 0.75rem 1.1rem;
+  margin-bottom: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.od-batch-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+/* Inline Red Header Escape Hatch */
+.od-header-edit-box {
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  border-left: 4px solid #dc2626;
+  border-radius: 8px;
+  padding: 0.75rem 0.9rem;
+  margin-bottom: 0.85rem;
+}
+
+.od-header-edit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.od-header-edit-grid label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #334155;
+  margin: 0;
+}
+
+.od-header-edit-grid label.span-full {
+  grid-column: 1 / -1;
+}
+
+.od-header-edit-grid input {
+  margin: 0.2rem 0 0;
+  padding: 0.35rem 0.55rem;
+  font-size: 0.82rem;
+  height: auto;
+}
+
+/* Manual SKU Picker + Qty/Price Override inside Red Drawer */
+.od-manual-line-form {
+  margin-top: 0.65rem;
+  padding-top: 0.65rem;
+  border-top: 1px dashed #fca5a5;
+}
+
+.od-manual-line-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #334155;
+  margin-bottom: 0.4rem;
+}
+
+.od-manual-line-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: flex-end;
+}
+
+.od-manual-line-grid label {
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: #475569;
+  margin: 0;
+}
+
+.od-manual-line-grid label.sku-col {
+  flex: 1 1 210px;
+  min-width: 0;
+}
+
+.od-qty-price-group {
+  display: flex;
+  gap: 0.5rem;
+  flex: 0 1 auto;
+}
+
+.od-qty-price-group label {
+  width: 92px;
+}
+
+.od-manual-line-grid input[type="text"],
+.od-manual-line-grid input[type="number"] {
+  margin: 0.18rem 0 0;
+  padding: 0.32rem 0.5rem;
+  font-size: 0.8rem;
+  height: auto;
+}
+
+.od-manual-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-left: auto;
+}
+
+.od-manual-actions .od-xref-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.76rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.od-manual-actions .od-xref-check input {
+  margin: 0;
+}
+
+.od-manual-actions button {
+  margin: 0;
+  padding: 0.36rem 0.75rem;
+  font-size: 0.78rem;
+  width: auto;
+  white-space: nowrap;
+}
+
 /* Side-by-Side Split Layout */
 .od-split {
   display: grid;

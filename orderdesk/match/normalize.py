@@ -49,3 +49,27 @@ def normalize_description(raw: str | None) -> str:
     text = str(raw).lower()
     text = text.replace("\u201d", '"').replace("\u201c", '"').replace("\u2019", "'")
     return _WS_RE.sub(" ", text).strip()
+
+
+_LEADING_QTY_UOM_RE = re.compile(
+    r"^(?:(?:\d+(?:\.\d+)?)\s*"
+    r"(?:cases?|cs|ctns?|cartons?|boxes?|bx|each|ea|pcs?|pieces?|rolls?|rl|packs?|pk|pkgs?|"
+    r"bags?|bg|pairs?|pr|dozens?|dz|gallons?|gal|pallets?|plt|bundles?|bdl|units?)\b"
+    r"(?:\s+of\b)?\s*)",
+    re.IGNORECASE,
+)
+_DESC_XREF_CLEAN_RE = re.compile(r"[^a-z0-9\s]+")
+DESC_XREF_PREFIX = "DESC:"
+
+
+def normalize_shorthand_xref_key(raw: str | None) -> str:
+    """Build a deterministic `DESC:...` cross-reference key for part-number-less shorthand lines."""
+    if not raw:
+        return ""
+    text = normalize_description(raw)
+    text = _DESC_XREF_CLEAN_RE.sub(" ", text)
+    text = _WS_RE.sub(" ", text).strip()
+    text = _LEADING_QTY_UOM_RE.sub("", text).strip()
+    if not text:
+        return ""
+    return f"{DESC_XREF_PREFIX}{text}"

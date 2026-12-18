@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import io
 import json
+from decimal import Decimal, InvalidOperation
 
 import openpyxl
 from openpyxl.styles import Font, PatternFill
@@ -80,12 +81,20 @@ def export_generic_xlsx(order: ValidatedOrder) -> bytes:
         cell.fill = header_fill
 
     for ln in order.lines:
+        if ln.qty is None or not str(ln.qty).strip():
+            raise ValueError(f"Line {ln.line_no} is missing quantity; refusing XLSX export.")
+        try:
+            q_dec = Decimal(str(ln.qty).strip())
+        except InvalidOperation as exc:
+            raise ValueError(f"Line {ln.line_no} has invalid quantity {ln.qty!r}; refusing XLSX export.") from exc
+        if q_dec <= Decimal("0"):
+            raise ValueError(f"Line {ln.line_no} has non-positive quantity {ln.qty!r}; refusing XLSX export.")
         ws_lines.append([
             ln.line_no,
             ln.matched_sku or "",
             ln.customer_part_number or "",
             ln.matched_description or ln.description or "",
-            ln.qty or ln.raw_qty or "",
+            str(q_dec.normalize()),
             ln.uom or "",
             ln.uom_conversion_note or "",
             ln.unit_price or "0.00",

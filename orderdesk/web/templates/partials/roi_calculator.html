@@ -95,15 +95,31 @@
       </div>
 
       <div class="od-cta-row">
+        {% if contact_email %}
         <a
           role="button"
           data-testid="cta-accuracy-test"
-          href="mailto:orders@aiorderdesk.example?subject=Free%2020-PO%20Accuracy%20Test%20-%20{{ demo.company_name | urlencode }}"
+          href="mailto:{{ contact_email }}?subject=Free%2020-PO%20Accuracy%20Test%20-%20{{ demo.company_name | urlencode }}"
           onclick="odTrackEvent('{{ demo.slug }}', 'cta_clicked', { source: 'roi_calculator' })"
           style="background:#22c55e;border-color:#22c55e;color:#052e16;font-weight:700;margin:0;"
         >
           Start Free 20-PO Accuracy Test →
         </a>
+        {% else %}
+        <a
+          role="button"
+          data-testid="cta-accuracy-test"
+          href="#roi-contact-unset"
+          title="Dev mode: set ORDERDESK_CONTACT_EMAIL in .env to activate live mailto link"
+          onclick="odTrackEvent('{{ demo.slug }}', 'cta_clicked', { source: 'roi_calculator', dev_unset: true })"
+          style="background:#22c55e;border-color:#22c55e;color:#052e16;font-weight:700;margin:0;"
+        >
+          Start Free 20-PO Accuracy Test →
+        </a>
+        <small data-testid="contact-email-dev-warning" style="color:#fbbf24;font-weight:600;">
+          ⚠ Dev preview: set <code>ORDERDESK_CONTACT_EMAIL</code> in env vars before live outreach.
+        </small>
+        {% endif %}
         <small style="color:#94a3b8;">Estimates only based on your sliders &amp; industry benchmarks.</small>
       </div>
     </div>

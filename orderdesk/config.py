@@ -98,9 +98,11 @@ class Settings(BaseSettings):
     rate_limit_demo_per_day: int = 50
     enforce_rate_limits: bool = True
 
-    # Data hygiene
+    # Data hygiene & contact / ZDR policy
     ttl_hours: int = 24
     admin_password: str = "changeme"
+    contact_email: str = ""
+    strict_zdr: bool = False
 
     @property
     def db_path(self) -> Path:

@@ -284,7 +284,7 @@ _EMAIL_LINE_RE = re.compile(
     re.IGNORECASE,
 )
 _CODE_PREFIX_RE = re.compile(
-    r"^(?:(?:SKU|PN|P/N|PART|ITEM)[:#\s]*)?([A-Z]{2,6}[-_]?[A-Z0-9]{2,10}(?:-[A-Z0-9]{1,6})?|\d{12,14})(?:\s*[-–—:,]?\s+|\s*$)(.*)$"
+    r"^(?:(?:SKU|PN|P/N|PART|ITEM)[:#\s]*)?([A-Z]{2,6}[-_]?[A-Z0-9]{2,10}(?:-[A-Z0-9]{1,6}){0,3}|\d{12,14})(?:\s*[-–—:,]?\s+|\s*$)(.*)$"
 )
 _AT_PRICE_RE = re.compile(
     r"(?:@|at)\s*([\$£€]?\d+(?:[.,]\d{2,4})?)(?:\s*/\s*(?:1000|100|M|C|[A-Za-z]+))?(?:\s*(?:=|total[:\s]*)\s*([\$£€]?\d[\d.,]*))?",
@@ -751,9 +751,11 @@ def transcribe_with_escalation(
         escalation_model = settings.openai_escalation_model
         if is_groq and primary_model == "gpt-6-luna":
             primary_model = "openai/gpt-oss-20b"
+        elif settings.strict_zdr and not is_groq and primary_model == "gpt-6-luna":
+            primary_model = "gpt-4o-mini"
         if is_groq and escalation_model == "gpt-5.4-mini":
             escalation_model = "openai/gpt-oss-120b"
-        tier = "paid"
+        tier = "free" if is_groq and settings.strict_zdr else "paid"
     elif client.provider_name == "gemini":
         primary_model = settings.primary_model
         escalation_model = settings.escalation_model
@@ -764,7 +766,12 @@ def transcribe_with_escalation(
         tier = "free"
 
     # Enforce data policy before ANY API call
-    spend_guard.enforce_data_policy(client.provider_name, tier, is_prospect_data=is_prospect_data)
+    spend_guard.enforce_data_policy(
+        client.provider_name,
+        tier,
+        is_prospect_data=is_prospect_data,
+        base_url=getattr(client, "base_url", None),
+    )
 
     scope = "header" if header_only else "po"
     total_cost = Decimal("0.000000")

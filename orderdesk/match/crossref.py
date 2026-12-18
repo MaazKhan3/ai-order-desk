@@ -7,7 +7,12 @@ from typing import Any
 
 from orderdesk.db import Database
 from orderdesk.extract.schema import MatchMethod
-from orderdesk.match.normalize import normalize_code, normalize_gtin, validate_gtin
+from orderdesk.match.normalize import (
+     normalize_code,
+     normalize_gtin,
+     normalize_shorthand_xref_key,
+     validate_gtin,
+)
 
 
 @dataclass(frozen=True)
@@ -93,6 +98,43 @@ def exact_identifier_lookup(
                 if item:
                     return ExactLookupResult(item=item, method=MatchMethod.EXACT_ID, matched_on="gtin")
 
+        return None
+    finally:
+        conn.close()
+
+
+def description_xref_lookup(
+    db: Database,
+    demo_slug: str,
+    raw_description: str | None,
+    customer_id: str | None = None,
+    catalog_by_sku: dict[str, dict[str, Any]] | None = None,
+) -> ExactLookupResult | None:
+    """Fallback customer_xref lookup keyed on normalized shorthand description (`DESC:...`)."""
+    desc_key = normalize_shorthand_xref_key(raw_description)
+    if not desc_key:
+        return None
+
+    conn = db.connect()
+    try:
+        cust_keys = [customer_id.strip().lower(), "*"] if customer_id and customer_id.strip() else ["*"]
+        for ckey in cust_keys:
+            row = conn.execute(
+                """
+                SELECT sku FROM customer_xref
+                WHERE demo_slug = ? AND LOWER(customer_id) = ? AND customer_part_norm = ?
+                LIMIT 1
+                """,
+                (demo_slug, ckey, desc_key),
+            ).fetchone()
+            if row:
+                item = _fetch_item(conn, demo_slug, row["sku"], catalog_by_sku)
+                if item:
+                    return ExactLookupResult(
+                        item=item,
+                        method=MatchMethod.EXACT_XREF,
+                        matched_on="customer_xref_desc",
+                    )
         return None
     finally:
         conn.close()
