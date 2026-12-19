@@ -51,7 +51,8 @@ def _parse_iso_or_today(iso_str: str | None) -> date:
 
 
 def _format_date(d: date, locale: str = "US") -> str:
-    return d.strftime("%d/%m/%Y") if locale.upper() == "UK" else d.strftime("%m/%d/%Y")
+    # Unambiguous Xero-documented format ("25 Dec 2026") accepted across US, UK, and Global Xero orgs
+    return d.strftime("%d %b %Y")
 
 
 def _dec_2(val: str | None) -> str:

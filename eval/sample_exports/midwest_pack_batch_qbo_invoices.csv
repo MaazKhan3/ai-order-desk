@@ -1,0 +1,3 @@
+InvoiceNo,Customer,InvoiceDate,DueDate,Item(Product/Service),ItemDescription,ItemQuantity,ItemRate,ItemAmount,Taxable,Memo
+SO-PO-2026-4825,Harbor Catering LLC,12/19/2026,01/18/2027,GLV-NIT-BLU-L,Blue Nitrile Exam Gloves Large 4 mil Powder-Free 100/Box 10 Boxes/Case,3,68.50,205.50,N,"PO #PO-2026-4825 | Ship To: 500 Harbor Blvd, Seattle, WA 98101"
+SO-PO-2026-4825,Harbor Catering LLC,12/19/2026,01/18/2027,PKG-TAPE-3-KRF,Reinforced Kraft Water-Activated Gummed Tape 3in x 450ft Brown 10/Case,2,64.00,128.00,N,"PO #PO-2026-4825 | Ship To: 500 Harbor Blvd, Seattle, WA 98101"

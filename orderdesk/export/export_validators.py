@@ -17,6 +17,7 @@ from orderdesk.extract.schema import LineStatus, ValidatedOrder
 
 _US_DATE_RE = re.compile(r"^(0[1-9]|1[0-2])/(0[1-9]|[12]\d|3[01])/\d{4}$")
 _UK_DATE_RE = re.compile(r"^(0[1-9]|[12]\d|3[01])/(0[1-9]|1[0-2])/\d{4}$")
+_XERO_DATE_RE = re.compile(r"^(0[1-9]|[12]\d|3[01]) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4}$")
 _MONEY_2DEC_RE = re.compile(r"^\d+\.\d{2}$")
 
 
@@ -65,7 +66,7 @@ def validate_qbo_csv(csv_text: str, catalog_skus: set[str], locale: str = "US") 
         if len(row) != len(QBO_OFFICIAL_HEADERS):
             errors.append(f"Row {idx}: wrong column count ({len(row)})")
             continue
-        inv_no, cust, inv_d, due_d, sku, desc, qty, rate, amt, _memo = row
+        inv_no, cust, inv_d, due_d, sku, desc, qty, rate, amt, taxable, _memo = row
         if not inv_no.strip():
             errors.append(f"Row {idx}: empty InvoiceNo")
         if not cust.strip():
@@ -85,6 +86,8 @@ def validate_qbo_csv(csv_text: str, catalog_skus: set[str], locale: str = "US") 
             errors.append(f"Row {idx}: ItemRate '{rate}' not formatted to 2 decimals")
         if not _MONEY_2DEC_RE.match(amt):
             errors.append(f"Row {idx}: ItemAmount '{amt}' not formatted to 2 decimals")
+        if taxable not in ("Y", "N"):
+            errors.append(f"Row {idx}: Taxable '{taxable}' must be 'Y' or 'N'")
 
     return ExportValidationResult(valid=len(errors) == 0, errors=errors)
 
@@ -108,10 +111,12 @@ def validate_xero_csv(csv_text: str, catalog_skus: set[str], locale: str = "US")
             errors.append(f"Row {r_i}: empty *ContactName")
         if not row[idx_map["*InvoiceNumber"]].strip():
             errors.append(f"Row {r_i}: empty *InvoiceNumber")
-        if not date_re.match(row[idx_map["*InvoiceDate"]]):
-            errors.append(f"Row {r_i}: invalid *InvoiceDate '{row[idx_map['*InvoiceDate']]}'")
-        if not date_re.match(row[idx_map["*DueDate"]]):
-            errors.append(f"Row {r_i}: invalid *DueDate '{row[idx_map['*DueDate']]}'")
+        inv_d_val = row[idx_map["*InvoiceDate"]]
+        due_d_val = row[idx_map["*DueDate"]]
+        if not (_XERO_DATE_RE.match(inv_d_val) or date_re.match(inv_d_val)):
+            errors.append(f"Row {r_i}: invalid *InvoiceDate '{inv_d_val}'")
+        if not (_XERO_DATE_RE.match(due_d_val) or date_re.match(due_d_val)):
+            errors.append(f"Row {r_i}: invalid *DueDate '{due_d_val}'")
         sku = row[idx_map["InventoryItemCode"]]
         if catalog_skus and sku not in catalog_skus:
             errors.append(f"Row {r_i}: InventoryItemCode '{sku}' not in catalog")

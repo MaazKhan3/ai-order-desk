@@ -1,5 +1,5 @@
-InvoiceNo,Customer,InvoiceDate,DueDate,Item(Product/Service),ItemDescription,ItemQuantity,ItemRate,ItemAmount,Memo
-SO-PO-2026-4823,Midwest Logistics LLC,12/12/2026,01/11/2027,GLV-NIT-BLU-L,Blue Nitrile Exam Gloves Large 4 mil Powder-Free 100/Box 10 Boxes/Case,4,68.50,274.00,"PO #PO-2026-4823 | Ship To: 420 Industrial Pkwy, Columbus, OH 43228"
-SO-PO-2026-4823,Midwest Logistics LLC,12/12/2026,01/11/2027,PKG-TAPE-3-KRF,Reinforced Kraft Water-Activated Gummed Tape 3in x 450ft Brown 10/Case,5,64.00,320.00,"PO #PO-2026-4823 | Ship To: 420 Industrial Pkwy, Columbus, OH 43228"
-SO-PO-2026-4823,Midwest Logistics LLC,12/12/2026,01/11/2027,PKG-BUB-12-316,Clear Small Bubble Cushioning Wrap Roll 12in x 175ft Perforated,6,26.00,156.00,"PO #PO-2026-4823 | Ship To: 420 Industrial Pkwy, Columbus, OH 43228"
-SO-PO-2026-4823,Midwest Logistics LLC,12/12/2026,01/11/2027,GLV-NIT-BLK-L,Black Nitrile Industrial Gloves Large 6 mil Textured 100/Box,7,12.40,86.80,"PO #PO-2026-4823 | Ship To: 420 Industrial Pkwy, Columbus, OH 43228"
+InvoiceNo,Customer,InvoiceDate,DueDate,Item(Product/Service),ItemDescription,ItemQuantity,ItemRate,ItemAmount,Taxable,Memo
+SO-PO-2026-4821,Midwest Logistics LLC,12/13/2026,01/12/2027,GLV-NIT-BLU-M,Blue Nitrile Exam Gloves Medium 4 mil Powder-Free 100/Box 10 Boxes/Case,2,68.50,137.00,N,"PO #PO-2026-4821 | Ship To: 420 Industrial Pkwy, Columbus, OH 43228"
+SO-PO-2026-4821,Midwest Logistics LLC,12/13/2026,01/12/2027,GLV-NIT-BLU-S,Blue Nitrile Exam Gloves Small 4 mil Powder-Free 100/Box 10 Boxes/Case,3,68.50,205.50,N,"PO #PO-2026-4821 | Ship To: 420 Industrial Pkwy, Columbus, OH 43228"
+SO-PO-2026-4821,Midwest Logistics LLC,12/13/2026,01/12/2027,GLV-NIT-BLU-L,Blue Nitrile Exam Gloves Large 4 mil Powder-Free 100/Box 10 Boxes/Case,4,68.50,274.00,N,"PO #PO-2026-4821 | Ship To: 420 Industrial Pkwy, Columbus, OH 43228"
+SO-PO-2026-4821,Midwest Logistics LLC,12/13/2026,01/12/2027,PKG-TAPE-3-KRF,Reinforced Kraft Water-Activated Gummed Tape 3in x 450ft Brown 10/Case,5,64.00,320.00,N,"PO #PO-2026-4821 | Ship To: 420 Industrial Pkwy, Columbus, OH 43228"

@@ -9,7 +9,7 @@ from decimal import Decimal, InvalidOperation
 
 from orderdesk.extract.schema import ValidatedLine, ValidatedOrder
 
-# Exact official QuickBooks Online Invoice import sample CSV headers
+# Exact official QuickBooks Online Invoice import sample CSV headers (verified live in QBO US Sandbox)
 QBO_OFFICIAL_HEADERS: list[str] = [
     "InvoiceNo",
     "Customer",
@@ -20,6 +20,7 @@ QBO_OFFICIAL_HEADERS: list[str] = [
     "ItemQuantity",
     "ItemRate",
     "ItemAmount",
+    "Taxable",
     "Memo",
 ]
 
@@ -99,6 +100,15 @@ def export_qbo_csv_batch(orders: list[ValidatedOrder], locale: str = "US") -> st
             memo_parts.append(f"Via: {order.header.ship_via}")
         memo = " | ".join(memo_parts)
 
+        # QBO US Sandbox requires Taxable = 'Y' or 'N' on every line item
+        taxable_flag = "N"
+        if order.header.tax:
+            try:
+                if Decimal(str(order.header.tax)) > Decimal("0"):
+                    taxable_flag = "Y"
+            except InvalidOperation:
+                pass
+
         for ln in order.lines:
             q_dec, qty_str = _require_positive_qty(ln)
             rate_str = _dec_2(ln.unit_price)
@@ -117,6 +127,7 @@ def export_qbo_csv_batch(orders: list[ValidatedOrder], locale: str = "US") -> st
                 qty_str,
                 rate_str,
                 amt_str,
+                taxable_flag,
                 memo,
             ])
 

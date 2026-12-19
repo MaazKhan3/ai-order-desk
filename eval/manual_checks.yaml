@@ -1,9 +1,11 @@
 criterion_7_qbo_sandbox_import:
-  status: PENDING_P6
-  notes: Run 3 QBO CSV exports in free Intuit Developer sandbox in P6/P7
+  status: PASS
+  date: "2026-12-19"
+  notes: "Verified live in QBO US Sandbox (Sandbox Company US 72ed): 3/3 invoices imported with 0 errors (Midwest Logistics LLC $936.50, Apex Industrial Buyer $380.00, Harbor Catering LLC $333.50) after adding required Taxable column."
 criterion_7_xero_demo_import:
-  status: PENDING_P6
-  notes: Run 3 Xero CSV exports in free Xero demo company in P6/P7
+  status: PASS
+  date: "2026-12-19"
+  notes: "Verified live in Xero Demo Company (Global, USD): 3/3 draft invoices imported with 0 errors and 0 warnings (SO-PO-2026-4821 $936.50, SO-PO-2026-4823 $380.00, SO-PO-2026-4825 $333.50; Account 200 - Sales, Ref PO #...) after switching to unambiguous DD MMM YYYY dates."
 criterion_8_first_time_viewers:
   status: PENDING_P7
   notes: Verify 3 first-time viewers reach matched order <= 60s without instructions
